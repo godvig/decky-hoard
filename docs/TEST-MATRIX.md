@@ -186,3 +186,31 @@ Steam syncs collections to the account, so note your own collections before thes
 - [ ] After a night without a scan (Deck asleep), **Last scan** shows hours or "1 day ago", not a date.
 - [ ] **Last played** in Not played still shows a date.
 - [ ] The console has no "Could not get window of QuickAccess menu!" error after opening Hoard.
+
+## Hoard page
+
+Open it from Quick Access → Hoard → **Open Hoard**.
+
+- [ ] **Open Hoard** closes Quick Access and opens a full-screen page titled Hoard, on Overview.
+      B goes back to where you were. Opening it again works the same way.
+- [ ] The sidebar lists Overview, Biggest games, Not played, Mods, Clean-up, Piles, a separator,
+      What counts as a game, Features and Updates (Updates only with Check for updates on). Each
+      one is one D-pad move from the next; right enters an area, left goes back to the sidebar.
+- [ ] Turning off Biggest games, Not played, Mods or Clean-up under Features takes its area out of
+      the sidebar; turning it on brings it back.
+- [ ] Long lists (Not played, What counts as a game with **Show more**) scroll with the D-pad, and
+      the focused row is always on screen.
+- [ ] Biggest games, Not played and Mods are no longer folded: the games show at once.
+- [ ] Piles: the four pile switches, the size slider while Over is on, and **Device name** are all
+      here, and none of them is in Quick Access. Turning a pile with a collection off still asks
+      first. Typing a device name and leaving the field renames the piles once.
+- [ ] Turn **Enable Hoard** off on the page: the sidebar goes, and only Enable Hoard with its notice
+      and the greyed feature switches remain. Turn it on: the sidebar comes back.
+- [ ] Quick Access with Hoard on, D-pad down: Enable Hoard, Rescan now, Open Hoard, **Update
+      available** (only when there is one; A opens the page's Updates), **Support on Ko-fi**.
+      Sized, Total, Last scan and the version are never focused.
+- [ ] Quick Access with Hoard off: Enable Hoard, Open Hoard, Support on Ko-fi.
+- [ ] Disable Hoard in Decky's settings with the page open: the page goes away or shows nothing,
+      Steam doesn't crash, and B still works. Enable it again: Open Hoard works.
+- [ ] The console has no "[Hoard] Steam's sidebar navigation not found" line. If it has, the page
+      shows one long column with every area under a heading, and it still scrolls.
