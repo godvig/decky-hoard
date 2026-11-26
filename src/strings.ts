@@ -135,6 +135,12 @@ export const strings = {
   supportButton: "Support on Ko-fi",
   version: "Version",
 
+  justNow: "just now",
+  minutesAgo: (count: number) => `${count} ${count === 1 ? "minute" : "minutes"} ago`,
+  hoursAgo: (count: number) => `${count} ${count === 1 ? "hour" : "hours"} ago`,
+  yesterday: "yesterday",
+  daysAgo: (count: number) => `${count} days ago`,
+
   sizeOnDisk: "Size on disk",
   game: "game",
   mods: "mods",

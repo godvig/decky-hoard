@@ -179,3 +179,10 @@ Steam syncs collections to the account, so note your own collections before thes
       doesn't jump.
 - [ ] Enable Hoard off: the panel is Enable Hoard, the piles notice if any pile has a collection,
       Features with its switches greyed out, then Ko-fi and the version.
+- [ ] Right after **Rescan now** finishes, **Last scan** says "just now", on one line. Close Quick
+      Access, wait two minutes, open it again: "2 minutes ago", with no other action.
+- [ ] **Last checked** under Updates says "just now" after **Check now**, and moves on the same way
+      when Quick Access is opened again later.
+- [ ] After a night without a scan (Deck asleep), **Last scan** shows hours or "yesterday", not a date.
+- [ ] **Last played** in Not played still shows a date.
+- [ ] The console has no "Could not get window of QuickAccess menu!" error after opening Hoard.

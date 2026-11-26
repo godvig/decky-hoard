@@ -11,6 +11,7 @@ import {
   staticClasses,
   TextField,
   ToggleField,
+  useQuickAccessVisible,
 } from "@decky/ui";
 import { ReactNode, useEffect, useState } from "react";
 
@@ -29,6 +30,7 @@ import {
   Pile,
   PileKey,
   RankedGame,
+  relativeTime,
   RemoveResult,
   SizesState,
   store,
@@ -202,7 +204,8 @@ function UpdateSection() {
 
   if (!info) return null;
   const busy = checking || info.checking;
-  const checked = info.checked_at ? new Date(info.checked_at * 1000).toLocaleString() : strings.notChecked;
+  // Content renders this again each time Quick Access opens, so the time is never stale.
+  const checked = info.checked_at ? relativeTime(info.checked_at, Date.now() / 1000) : strings.notChecked;
 
   return (
     <PanelSection title={strings.updatesTitle}>
@@ -652,6 +655,9 @@ function Content() {
   const [starting, setStarting] = useState(false);
   const [featuresOpen, setFeaturesOpen] = useState(false);
   const [version, setVersion] = useState("");
+  // Quick Access can stay mounted while closed. This renders the panel, Updates included, again
+  // each time it opens, so relative times are worked out afresh without a timer.
+  useQuickAccessVisible();
 
   useEffect(() => {
     const unsubscribeSizes = store.subscribe(setState);
@@ -667,7 +673,7 @@ function Content() {
   const shown = shownState(state, settings);
   const counts = shown.counts ?? { shortcut_games: 0, sized_shortcut_games: 0, guessed: 0 };
   const busy = state.scanning || starting;
-  const scanned = state.scanned_at ? new Date(state.scanned_at * 1000).toLocaleString() : strings.notYet;
+  const scanned = state.scanned_at ? relativeTime(state.scanned_at, Date.now() / 1000) : strings.notYet;
 
   return (
     <>

@@ -162,6 +162,21 @@ export function sizeText(state: SizesState, overview: OverviewLike, compact: boo
   return overview.app_type !== THIRD_PARTY_APP_TYPE && bytes > 0 ? formatBytes(bytes) : null;
 }
 
+const MINUTE = 60;
+const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
+
+// How long ago, in seconds since the epoch for both. Counted in elapsed time, not calendar
+// days, so it needs no time zone. A time ahead of now, from a clock that moved, is just now.
+export function relativeTime(then: number, now: number): string {
+  const elapsed = now - then;
+  if (elapsed < MINUTE) return strings.justNow;
+  if (elapsed < HOUR) return strings.minutesAgo(Math.floor(elapsed / MINUTE));
+  if (elapsed < DAY) return strings.hoursAgo(Math.floor(elapsed / HOUR));
+  if (elapsed < 2 * DAY) return strings.yesterday;
+  return strings.daysAgo(Math.floor(elapsed / DAY));
+}
+
 // For "What counts as a game": guessed by Hoard first, then set by the user, then the other
 // entries that aren't games. The rest, all games, wait behind "Show more". The backend sorts
 // by name, and filtering keeps that order within each group.

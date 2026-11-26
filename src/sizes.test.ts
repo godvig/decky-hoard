@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { createStore, EMPTY_STATE, Entry, entryGroups, formatBytes, sizeText, SizesState, STEAM_GAME_APP_TYPE, THIRD_PARTY_APP_TYPE, totalBytes } from "./sizes";
+import { createStore, EMPTY_STATE, Entry, entryGroups, formatBytes, relativeTime, sizeText, SizesState, STEAM_GAME_APP_TYPE, THIRD_PARTY_APP_TYPE, totalBytes } from "./sizes";
 
 const GB = 1024 ** 3;
 const MB = 1024 ** 2;
@@ -54,6 +54,41 @@ describe("sizeText", () => {
   it("shows nothing for an unsized shortcut or an uninstalled game", () => {
     expect(sizeText(EMPTY_STATE, shortcut, false)).toBeNull();
     expect(sizeText(EMPTY_STATE, { ...steamGame, size_on_disk: "0" }, false)).toBeNull();
+  });
+});
+
+describe("relativeTime", () => {
+  const now = 1_800_000_000;
+  const ago = (seconds: number) => relativeTime(now - seconds, now);
+
+  it("says just now under a minute, and for a time ahead of now", () => {
+    expect(ago(0)).toBe("just now");
+    expect(ago(59)).toBe("just now");
+    expect(ago(-3600)).toBe("just now");
+  });
+
+  it("counts whole minutes under an hour", () => {
+    expect(ago(60)).toBe("1 minute ago");
+    expect(ago(119)).toBe("1 minute ago");
+    expect(ago(120)).toBe("2 minutes ago");
+    expect(ago(59 * 60 + 59)).toBe("59 minutes ago");
+  });
+
+  it("counts whole hours under a day", () => {
+    expect(ago(3600)).toBe("1 hour ago");
+    expect(ago(2 * 3600)).toBe("2 hours ago");
+    expect(ago(24 * 3600 - 1)).toBe("23 hours ago");
+  });
+
+  it("says yesterday from one day up to two", () => {
+    expect(ago(24 * 3600)).toBe("yesterday");
+    expect(ago(48 * 3600 - 1)).toBe("yesterday");
+  });
+
+  it("counts whole days from two days on", () => {
+    expect(ago(48 * 3600)).toBe("2 days ago");
+    expect(ago(3 * 24 * 3600 + 5)).toBe("3 days ago");
+    expect(ago(40 * 24 * 3600)).toBe("40 days ago");
   });
 });
 
