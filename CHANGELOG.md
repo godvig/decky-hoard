@@ -11,6 +11,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   size alone, and `game + mods` only when there are mods.
 - **Game or not** is now **What counts as a game**, and lists the entries Hoard guessed first,
   then the ones you set, then the other apps, emulators and tools.
+- The settings come last in the panel: What counts as a game, Features and Updates now sit
+  below Clean-up and Piles, so the D-pad reaches what Hoard found before its switches.
 
 ## [0.4.0] - 2026-11-20
 

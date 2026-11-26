@@ -721,6 +721,17 @@ function Content() {
         <NotPlayedGames found={shown.not_played} months={settings.stale_months} />
       )}
       {settings.enabled && settings.mods_overview && shown.mods && <ModsSection overview={shown.mods} />}
+      {settings.enabled && settings.cleanup && <CleanUp />}
+      {settings.enabled && shown.piles && <Piles piles={shown.piles} device={shown.device ?? ""} settings={settings} />}
+      {!settings.enabled && Object.values(state.piles ?? {}).some((pile) => pile.collection) && (
+        <PanelSection>
+          <PanelSectionRow>
+            <Field description={strings.pilesWhileOff} />
+          </PanelSectionRow>
+        </PanelSection>
+      )}
+      {/* Settings last: what counts as a game, the feature switches, then updates. */}
+      {settings.enabled && <GameOrNot entries={shown.entries ?? []} />}
       <PanelSection>
         <FoldRow label={strings.features} open={featuresOpen} onToggle={() => setFeaturesOpen(!featuresOpen)} />
         {featuresOpen && (
@@ -736,16 +747,6 @@ function Content() {
           </>
         )}
       </PanelSection>
-      {settings.enabled && settings.cleanup && <CleanUp />}
-      {settings.enabled && shown.piles && <Piles piles={shown.piles} device={shown.device ?? ""} settings={settings} />}
-      {!settings.enabled && Object.values(state.piles ?? {}).some((pile) => pile.collection) && (
-        <PanelSection>
-          <PanelSectionRow>
-            <Field description={strings.pilesWhileOff} />
-          </PanelSectionRow>
-        </PanelSection>
-      )}
-      {settings.enabled && <GameOrNot entries={shown.entries ?? []} />}
       {settings.enabled && settings.check_updates && <UpdateSection />}
       {/* Keep this section last: the Ko-fi button is meant to be the panel's last stop. */}
       <PanelSection>

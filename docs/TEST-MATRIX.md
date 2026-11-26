@@ -37,8 +37,9 @@ Quick Access panel (since Enable Hoard and Features):
 - [ ] Features → each switch on its own: the size on the game page, Include mods in sorting
       (a modded Steam game sorts by its base size when off), Non-Steam scanning (the panel says
       it's off, shortcuts lose their size in the sort, and turning it on starts a scan).
-- [ ] D-pad down from the top of the panel: Enable Hoard, Rescan now, Features, the feature
-      switches when shown, then **Support on Ko-fi** last. Focus never lands on the version.
+- [ ] D-pad down from the top of the panel: Enable Hoard, Rescan now, the lists, Clean-up, Piles,
+      then the settings (What counts as a game, Features and its switches when shown, Updates), and
+      **Support on Ko-fi** last. Focus never lands on the version.
 - [ ] **Support on Ko-fi** closes Quick Access and opens the Ko-fi page in Steam's browser. B goes back.
 
 Update check:
@@ -151,8 +152,8 @@ Steam syncs collections to the account, so note your own collections before thes
 
 - [ ] Biggest games, Not played and Mods each show one line with a summary and **Show**. A opens
       the list and the button says **Hide**; A again folds it.
-- [ ] From **Enable Hoard**, D-pad down reaches Features, Clean-up and Piles in under ten presses
-      while the lists are folded.
+- [ ] From **Enable Hoard**, D-pad down reaches Clean-up and Piles in under ten presses while the
+      lists are folded.
 - [ ] The Not played slider is inside its folded section and works once it is open.
 
 ## Panel and game page fixes after 0.4.0
@@ -167,3 +168,14 @@ Steam syncs collections to the account, so note your own collections before thes
       way), then the other apps, emulators and tools. **Show N more** lists the remaining games.
 - [ ] Switch a guessed entry: it moves to the "set by you" group, and the switch keeps focus or the
       D-pad still reaches the rows around it.
+- [ ] Panel order, top to bottom: Enable Hoard, Non-Steam games, Biggest games, Not played, Mods,
+      Clean-up, Piles, What counts as a game, Features, Updates (with Check for updates on), then
+      the Ko-fi row and the version.
+- [ ] D-pad down with every list folded, Check for updates on and no update available: Enable Hoard,
+      Rescan now, Biggest games, Not played, Mods, Find leftovers, the four pile switches (and the
+      size slider when Over is on), Device name, What counts as a game, Features, Check now,
+      **Support on Ko-fi**. D-pad up goes back the same way.
+- [ ] Open Features and switch one on or off: focus stays on that switch, and the panel above it
+      doesn't jump.
+- [ ] Enable Hoard off: the panel is Enable Hoard, the piles notice if any pile has a collection,
+      Features with its switches greyed out, then Ko-fi and the version.
