@@ -8,6 +8,12 @@ export const strings = {
   enableDescription: "Off, Hoard changes nothing in Steam and pauses its scans.",
   offNotice: "Hoard is off. Steam shows its own sizes.",
 
+  pageTitle: "Hoard",
+  openHoard: "Open Hoard",
+  openHoardDescription: "Every list and setting, on a page of its own.",
+  overviewTitle: "Overview",
+  updateNoticeDescription: "Open Hoard's Updates for how to install it.",
+
   shortcutsTitle: "Non-Steam games",
   sized: "Sized",
   sizedOf: (sized: number, games: number) => `${sized} of ${games} games`,
@@ -20,7 +26,6 @@ export const strings = {
 
   biggestTitle: "Biggest games",
   noGames: "No games sized yet",
-  biggestSummary: (name: string, size: string) => `Largest: ${name}, ${size}`,
   withMods: (mods: string) => `${mods} of it mods`,
   sources: {
     steam: "Steam",
@@ -107,7 +112,6 @@ export const strings = {
   showAll: (count: number) => `Show ${count} more`,
 
   features: "Features",
-  show: "Show",
   hide: "Hide",
   sizeLabel: "Size on the game page",
   sizeLabelDescription: "Shows size on disk, game + mods, next to Last Played and Play Time.",
