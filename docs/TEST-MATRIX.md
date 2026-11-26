@@ -183,6 +183,6 @@ Steam syncs collections to the account, so note your own collections before thes
       Access, wait two minutes, open it again: "2 minutes ago", with no other action.
 - [ ] **Last checked** under Updates says "just now" after **Check now**, and moves on the same way
       when Quick Access is opened again later.
-- [ ] After a night without a scan (Deck asleep), **Last scan** shows hours or "yesterday", not a date.
+- [ ] After a night without a scan (Deck asleep), **Last scan** shows hours or "1 day ago", not a date.
 - [ ] **Last played** in Not played still shows a date.
 - [ ] The console has no "Could not get window of QuickAccess menu!" error after opening Hoard.

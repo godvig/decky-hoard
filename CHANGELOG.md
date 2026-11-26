@@ -13,7 +13,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
   then the ones you set, then the other apps, emulators and tools.
 - The settings come last in the panel: What counts as a game, Features and Updates now sit
   below Clean-up and Piles, so the D-pad reaches what Hoard found before its switches.
-- **Last scan** and **Last checked** show how long ago, such as `5 minutes ago` or `yesterday`,
+- **Last scan** and **Last checked** show how long ago, such as `5 minutes ago` or `1 day ago`,
   instead of a full date and time that wrapped onto two lines.
 
 ## [0.4.0] - 2026-11-20

@@ -173,7 +173,6 @@ export function relativeTime(then: number, now: number): string {
   if (elapsed < MINUTE) return strings.justNow;
   if (elapsed < HOUR) return strings.minutesAgo(Math.floor(elapsed / MINUTE));
   if (elapsed < DAY) return strings.hoursAgo(Math.floor(elapsed / HOUR));
-  if (elapsed < 2 * DAY) return strings.yesterday;
   return strings.daysAgo(Math.floor(elapsed / DAY));
 }
 

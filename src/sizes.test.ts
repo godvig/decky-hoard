@@ -80,9 +80,9 @@ describe("relativeTime", () => {
     expect(ago(24 * 3600 - 1)).toBe("23 hours ago");
   });
 
-  it("says yesterday from one day up to two", () => {
-    expect(ago(24 * 3600)).toBe("yesterday");
-    expect(ago(48 * 3600 - 1)).toBe("yesterday");
+  it("says 1 day ago from one day up to two, never yesterday", () => {
+    expect(ago(24 * 3600)).toBe("1 day ago");
+    expect(ago(48 * 3600 - 1)).toBe("1 day ago");
   });
 
   it("counts whole days from two days on", () => {
