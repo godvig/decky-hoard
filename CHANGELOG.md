@@ -3,6 +3,13 @@
 All notable changes to Hoard. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The game page shows `(no mods)` and `(mods —)` no more: a game without mods found shows its
+  size alone, and `game + mods` only when there are mods.
+
 ## [0.4.0] - 2026-11-20
 
 ### Added

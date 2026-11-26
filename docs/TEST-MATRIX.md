@@ -105,7 +105,8 @@ Update check:
       and where the mods are. No game without mods is in it.
 - [ ] Press A on a modded game: one row per folder appears below it, with `~` instead of your home
       folder. Press A again: they fold away. A Steam game with loose files says they may be the game's own.
-- [ ] The game page of a ROM or a folder game says `(mods —)`; a Steam game without mods says `(no mods)`.
+- [ ] The game page of a ROM, a folder game and a Steam game without mods shows the size alone, such
+      as `11.0 GB`, with no word about mods.
 - [ ] Features → Mods off: the section goes away.
 - [ ] D-pad: you can scroll past an open game's folder rows, and **Support on Ko-fi** is still last.
 
@@ -151,3 +152,10 @@ Steam syncs collections to the account, so note your own collections before thes
 - [ ] From **Enable Hoard**, D-pad down reaches Features, Clean-up and Piles in under ten presses
       while the lists are folded.
 - [ ] The Not played slider is inside its folded section and works once it is open.
+
+## Panel and game page fixes after 0.4.0
+
+- [ ] Game page of a Steam game with Workshop mods: `X GB game + Y GB mods`. At Steam Deck size
+      (1280×800) or with a narrow stats row: `X GB + Y GB mods`, on one line.
+- [ ] Game page of a Steam game without mods, a ROM and a folder game: the size alone, such as
+      `11.0 GB`, in both widths.

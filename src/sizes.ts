@@ -153,10 +153,9 @@ export function formatBytes(bytes: number): string {
 export function sizeText(state: SizesState, overview: OverviewLike, compact: boolean): string | null {
   const info = state.sizes[overview.appid] ?? state.steam?.[overview.appid];
   if (info?.base !== undefined) {
-    let mods = strings.noMods;
-    if (info.mods > 0) mods = `+ ${formatBytes(info.mods)} ${strings.mods}`;
-    else if (info.mods_known === false) mods = strings.modsUnknown;
-    return `${formatBytes(info.base)}${compact ? "" : ` ${strings.game}`} ${mods}`;
+    // Without mods, or where Hoard can't tell, the size alone claims nothing about mods.
+    if (info.mods <= 0) return formatBytes(info.base);
+    return `${formatBytes(info.base)}${compact ? "" : ` ${strings.game}`} + ${formatBytes(info.mods)} ${strings.mods}`;
   }
   // A Steam game installed since the last scan: its mods aren't measured yet.
   const bytes = Number(overview.size_on_disk);

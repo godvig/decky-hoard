@@ -35,14 +35,16 @@ describe("sizeText", () => {
     expect(sizeText(s, shortcut, true)).toBe("10.0 GB + 5.0 GB mods");
   });
 
-  it("says no mods when there are none", () => {
+  it("shows only the size when there are no mods", () => {
     const s = state({ steam: { 10: { name: "B", base: 2 * GB, mods: 0 } } });
-    expect(sizeText(s, steamGame, false)).toBe("2.0 GB game (no mods)");
+    expect(sizeText(s, steamGame, false)).toBe("2.0 GB");
+    expect(sizeText(s, steamGame, true)).toBe("2.0 GB");
   });
 
-  it("says mods are unknown when no rule covers the game", () => {
+  it("shows only the size when no rule covers the game, claiming nothing about mods", () => {
     const s = state({ sizes: { 3000000001: { name: "A", bytes: GB, base: GB, mods: 0, mods_known: false, source: "rom", paths: [] } } });
-    expect(sizeText(s, shortcut, false)).toBe("1.0 GB game (mods —)");
+    expect(sizeText(s, shortcut, false)).toBe("1.0 GB");
+    expect(sizeText(s, shortcut, true)).toBe("1.0 GB");
   });
 
   it("falls back to Steam's size for a Steam game not scanned yet", () => {

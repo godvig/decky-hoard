@@ -32,14 +32,16 @@ Decky looks for the installed Hoard to replace by the zip's file name.
 ## Features
 
 - **Size on disk on the game page.** A stat in the row with Last Played and Play Time, for
-  example `11.0 GB game + 2.3 GB mods`. On narrow screens it drops the word "game".
+  example `11.0 GB game + 2.3 GB mods`. On narrow screens it drops the word "game". A game
+  without mods found shows its size alone, such as `11.0 GB`.
 - **Sizes for non-Steam games.** Each shortcut is traced to its files, in this order: a Steam
   game folder it points into, a Mod Organizer 2 instance, OpenMW, Heroic, a ROM or file path in
   the launch options, the start folder, a Flatpak, the executable. A folder under `~/Games` is
   widened to its top folder, and folders shared by several shortcuts are counted once in totals.
 - **Mods.** Found only where a rule says to look, listed under
-  [Where Hoard looks for mods](#where-hoard-looks-for-mods). For a game no rule covers, such as a
-  ROM or a folder game, the game page says `(mods —)`: unknown, not none.
+  [Where Hoard looks for mods](#where-hoard-looks-for-mods). The game page mentions mods only
+  when it found some, so a game no rule covers, such as a ROM or a folder game, is never shown
+  as having none.
 - **Mods overview.** The games with mods in the panel, most mods first, each with the mods' size,
   their share of the game, and where they are. Press A on a game for each folder and its size.
 - **Library sort and filters.** Steam's sort by size on disk and its size filters include

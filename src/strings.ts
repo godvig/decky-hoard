@@ -137,6 +137,4 @@ export const strings = {
   sizeOnDisk: "Size on disk",
   game: "game",
   mods: "mods",
-  noMods: "(no mods)",
-  modsUnknown: "(mods —)",
 };
