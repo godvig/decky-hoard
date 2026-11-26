@@ -71,11 +71,13 @@ Update check:
       emulator or launcher never shows up even if it is large.
 - [ ] D-pad onto a game in **Biggest games** and press A: Quick Access closes and the game's page
       opens, Steam or non-Steam. Play is visible and focused.
-- [ ] **Game or not** → Show: emulators, apps and tools first. Switch one on: the counts go up by
-      one and it says "set by you". Switch it off again: "set by you" goes away.
+- [ ] **What counts as a game** → Show: guessed entries, then "set by you", then emulators, apps and
+      tools. Switch one on: the counts go up by one and it says "set by you". Switch it off again:
+      "set by you" goes away.
 - [ ] **Show more** lists the games; switching one off takes it out of the counts and Biggest games.
-- [ ] Turn Non-Steam scanning off: Biggest games and Game or not show Steam apps only.
-- [ ] D-pad: **Support on Ko-fi** is still the last item you can focus, also with Game or not open.
+- [ ] Turn Non-Steam scanning off: Biggest games and What counts as a game show Steam apps only.
+- [ ] D-pad: **Support on Ko-fi** is still the last item you can focus, also with What counts as a
+      game open.
 
 ## Faster scans
 
@@ -159,3 +161,9 @@ Steam syncs collections to the account, so note your own collections before thes
       (1280×800) or with a narrow stats row: `X GB + Y GB mods`, on one line.
 - [ ] Game page of a Steam game without mods, a ROM and a folder game: the size alone, such as
       `11.0 GB`, in both widths.
+- [ ] The panel section is called **What counts as a game**, and its description, shown once it is
+      open, says only games are counted and that a switch changes it.
+- [ ] Open it: entries marked "guessed" come first, then those marked "set by you" (switched either
+      way), then the other apps, emulators and tools. **Show N more** lists the remaining games.
+- [ ] Switch a guessed entry: it moves to the "set by you" group, and the switch keeps focus or the
+      D-pad still reaches the rows around it.

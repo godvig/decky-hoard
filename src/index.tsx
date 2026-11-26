@@ -20,6 +20,7 @@ import { collectionStoreOf, removePile, syncPile } from "./piles";
 import {
   createStore,
   Entry,
+  entryGroups,
   formatBytes,
   Leftover,
   Leftovers,
@@ -622,8 +623,7 @@ function EntryToggle({ entry }: { entry: Entry }) {
 function GameOrNot({ entries }: { entries: Entry[] }) {
   const [open, setOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
-  const review = entries.filter((entry) => entry.review);
-  const rest = entries.filter((entry) => !entry.review);
+  const { shown: review, rest } = entryGroups(entries);
 
   return (
     <PanelSection>

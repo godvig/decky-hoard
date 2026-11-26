@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { createStore, EMPTY_STATE, formatBytes, sizeText, SizesState, STEAM_GAME_APP_TYPE, THIRD_PARTY_APP_TYPE, totalBytes } from "./sizes";
+import { createStore, EMPTY_STATE, Entry, entryGroups, formatBytes, sizeText, SizesState, STEAM_GAME_APP_TYPE, THIRD_PARTY_APP_TYPE, totalBytes } from "./sizes";
 
 const GB = 1024 ** 3;
 const MB = 1024 ** 2;
@@ -54,6 +54,38 @@ describe("sizeText", () => {
   it("shows nothing for an unsized shortcut or an uninstalled game", () => {
     expect(sizeText(EMPTY_STATE, shortcut, false)).toBeNull();
     expect(sizeText(EMPTY_STATE, { ...steamGame, size_on_disk: "0" }, false)).toBeNull();
+  });
+});
+
+describe("entryGroups", () => {
+  const entry = (name: string, kind: Entry["kind"], guessed: boolean, overridden: boolean): Entry => ({
+    appid: name,
+    name,
+    kind,
+    guessed,
+    overridden,
+    review: kind !== "game" || guessed,
+  });
+
+  it("lists guessed entries first, then the ones set by the user, then other non-games", () => {
+    const entries = [
+      entry("Chrome", "app", false, false),
+      entry("Doom", "game", false, true),
+      entry("Mystery", "game", true, false),
+      entry("Proton", "tool", false, false),
+      entry("Quake", "game", false, false),
+      entry("RetroArch", "emulator", false, true),
+      entry("Zork", "game", true, false),
+    ];
+    const { shown, rest } = entryGroups(entries);
+    expect(shown.map((e) => e.name)).toEqual(["Mystery", "Zork", "Doom", "RetroArch", "Chrome", "Proton"]);
+    expect(rest.map((e) => e.name)).toEqual(["Quake"]);
+  });
+
+  it("keeps every entry exactly once", () => {
+    const entries = [entry("A", "game", false, false), entry("B", "app", false, true), entry("C", "game", true, false)];
+    const { shown, rest } = entryGroups(entries);
+    expect([...shown, ...rest].map((e) => e.name).sort()).toEqual(["A", "B", "C"]);
   });
 });
 

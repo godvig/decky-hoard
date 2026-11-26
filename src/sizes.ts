@@ -162,6 +162,19 @@ export function sizeText(state: SizesState, overview: OverviewLike, compact: boo
   return overview.app_type !== THIRD_PARTY_APP_TYPE && bytes > 0 ? formatBytes(bytes) : null;
 }
 
+// For "What counts as a game": guessed by Hoard first, then set by the user, then the other
+// entries that aren't games. The rest, all games, wait behind "Show more". The backend sorts
+// by name, and filtering keeps that order within each group.
+export function entryGroups(entries: Entry[]): { shown: Entry[]; rest: Entry[] } {
+  const guessed = entries.filter((entry) => entry.guessed);
+  const setByYou = entries.filter((entry) => !entry.guessed && entry.overridden);
+  const other = entries.filter((entry) => !entry.guessed && !entry.overridden);
+  return {
+    shown: [...guessed, ...setByYou, ...other.filter((entry) => entry.review)],
+    rest: other.filter((entry) => !entry.review),
+  };
+}
+
 // Shortcuts can share a folder, so the backend's total counts each folder once.
 export function totalBytes(state: SizesState): number {
   return state.total_bytes ?? Object.values(state.sizes).reduce((sum, item) => sum + item.bytes, 0);

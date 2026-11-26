@@ -9,6 +9,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 - The game page shows `(no mods)` and `(mods —)` no more: a game without mods found shows its
   size alone, and `game + mods` only when there are mods.
+- **Game or not** is now **What counts as a game**, and lists the entries Hoard guessed first,
+  then the ones you set, then the other apps, emulators and tools.
 
 ## [0.4.0] - 2026-11-20
 

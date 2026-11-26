@@ -69,8 +69,9 @@ Decky looks for the installed Hoard to replace by the zip's file name.
 - **Clean-up.** Finds leftovers of games that are no longer installed: shader caches, which
   Hoard can remove, and Proton prefixes, which it only lists because they can hold saves. See
   [Clean-up](#clean-up).
-- **Game or not.** A list in the panel of everything that isn't counted as a game, or that Hoard
-  only guessed is one, each with a switch to count it or not. **Show more** lists the rest.
+- **What counts as a game.** A list in the panel, each entry with a switch to count it as a game
+  or not: first what Hoard only guessed is a game, then what you set yourself, then the other
+  apps, emulators and tools. **Show more** lists the rest.
 - **Quick Access panel.** How many non-Steam games are sized, the shortcuts' total, the last scan time, and
   **Rescan now**. Under **Features**, each feature has its own switch: the size on the game
   page, **Include mods in sorting**, **Non-Steam scanning**, **Biggest games**, **Not played**,
@@ -172,7 +173,7 @@ with the game, the mod manager and the folders. Hoard adds a rule only for a pla
 
 One function, `classify.py`, decides it, and every count goes through it. In this order:
 
-1. Your own choice under **Game or not**.
+1. Your own choice under **What counts as a game** in the panel.
 2. For Steam apps, Steam's own app type: game or tool (Proton, Steam Linux Runtime,
    redistributables). Until the frontend has passed Steam's types on, those tools are known by name.
 3. For non-Steam shortcuts, how they launch:
@@ -186,7 +187,8 @@ One function, `classify.py`, decides it, and every count goes through it. In thi
    - anything else counts as a game but is marked as guessed.
 
 Shortcuts from every Steam account on the device are counted. If Hoard gets one of yours wrong,
-switch it under **Game or not**, and open an issue with how the shortcut launches.
+switch it under **What counts as a game** in the panel, and open an issue with how the shortcut
+launches.
 
 ## Architecture
 

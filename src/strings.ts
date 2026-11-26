@@ -98,8 +98,9 @@ export const strings = {
   cleanupFeature: "Clean-up",
   cleanupFeatureDescription: "Finds leftover shader caches and Proton prefixes of games no longer installed.",
 
-  gameOrNot: "Game or not",
-  gameOrNotDescription: "Only games are counted and ranked. Disk totals take everything.",
+  gameOrNot: "What counts as a game",
+  gameOrNotDescription:
+    "Only games are counted and ranked; disk totals take everything. Switch an entry to count it as a game or not.",
   kinds: { game: "Game", app: "App", emulator: "Emulator", tool: "Tool" },
   guessed: "guessed",
   setByYou: "set by you",
