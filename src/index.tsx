@@ -58,6 +58,7 @@ const setLastPlayed = callable<[times: Record<string, number>], boolean>("set_la
 const setCountsAsGame = callable<[appid: string, counts: boolean], SizesState>("set_counts_as_game");
 const findLeftovers = callable<[], Leftovers>("find_leftovers");
 const removeShaderCaches = callable<[paths: string[]], RemoveResult>("remove_shader_caches");
+const removePrefix = callable<[path: string], RemoveResult>("remove_prefix");
 const setPileCollection = callable<[key: PileKey, id: string | null, name: string], unknown>("set_pile_collection");
 
 const REAPPLY_DELAY_MS = 1000;
@@ -92,7 +93,7 @@ async function syncPiles() {
   try {
     for (const [key, pile] of on) {
       const result = await syncPile(collections, pile, appOverview);
-      if (result.kind === "made") await setPileCollection(key, result.collection.id, result.collection.name);
+      if (result.kind === "made" || result.kind === "renamed") await setPileCollection(key, result.collection.id, result.collection.name);
       if (result.kind === "gone") {
         await setPileCollection(key, null, "");
         await setSetting(`pile_${key}`, false);
@@ -497,11 +498,19 @@ function Piles({ piles, device, settings }: { piles: Record<PileKey, Pile>; devi
   );
 }
 
-function LeftoverRow({ leftover }: { leftover: Leftover }) {
-  const name = appOverview(Number(leftover.appid))?.display_name || strings.appName(leftover.appid);
+// A value that wraps stays flush right, in line with the shorter values below it.
+function Value({ children }: { children: ReactNode }) {
+  return <div style={{ textAlign: "right" }}>{children}</div>;
+}
+
+function leftoverName(leftover: Leftover) {
+  return appOverview(Number(leftover.appid))?.display_name || strings.appName(leftover.appid);
+}
+
+function LeftoverRow({ leftover, onActivate }: { leftover: Leftover; onActivate?: () => void }) {
   return (
     <PanelSectionRow>
-      <Field label={name} description={leftover.shown} focusable indentLevel={1}>
+      <Field label={leftoverName(leftover)} description={leftover.shown} focusable indentLevel={1} onActivate={onActivate} onClick={onActivate}>
         {formatBytes(leftover.bytes)}
       </Field>
     </PanelSectionRow>
@@ -526,6 +535,27 @@ function CleanUp() {
     setFound(await findLeftovers());
     setBusy(false);
   };
+  const removeOnePrefix = async (leftover: Leftover) => {
+    setBusy(true);
+    setResult(await removePrefix(leftover.path));
+    setFound(await findLeftovers());
+    setBusy(false);
+  };
+  // A prefix may hold saves, so each one is confirmed on its own.
+  const confirmPrefix = (leftover: Leftover) =>
+    showModal(
+      <ConfirmModal
+        strTitle={strings.removePrefixTitle}
+        strDescription={
+          <>
+            <div style={{ fontSize: "0.85em", wordBreak: "break-all" }}>{leftover.shown}</div>
+            <p>{strings.removePrefixDescription(leftoverName(leftover), formatBytes(leftover.bytes))}</p>
+          </>
+        }
+        strOKButtonText={strings.remove}
+        onOK={() => removeOnePrefix(leftover)}
+      />,
+    );
   const confirm = (leftovers: Leftover[], bytes: number) =>
     showModal(
       <ConfirmModal
@@ -592,7 +622,10 @@ function CleanUp() {
               </ButtonItem>
             </PanelSectionRow>
           )}
-          {showPrefixes && found.prefixes.map((leftover) => <LeftoverRow key={leftover.path} leftover={leftover} />)}
+          {showPrefixes &&
+            found.prefixes.map((leftover) => (
+              <LeftoverRow key={leftover.path} leftover={leftover} onActivate={busy ? undefined : () => confirmPrefix(leftover)} />
+            ))}
         </>
       )}
     </PanelSection>
@@ -686,10 +719,14 @@ function Content() {
           {settings.scan_shortcuts ? (
             <>
               <PanelSectionRow>
-                <Field label={strings.sized}>{strings.sizedOf(counts.sized_shortcut_games, counts.shortcut_games)}</Field>
+                <Field label={strings.sized}>
+                  <Value>{strings.sizedOf(counts.sized_shortcut_games, counts.shortcut_games)}</Value>
+                </Field>
               </PanelSectionRow>
               <PanelSectionRow>
-                <Field label={strings.total}>{formatBytes(totalBytes(shown))}</Field>
+                <Field label={strings.total}>
+                  <Value>{formatBytes(totalBytes(shown))}</Value>
+                </Field>
               </PanelSectionRow>
             </>
           ) : (
@@ -698,7 +735,9 @@ function Content() {
             </PanelSectionRow>
           )}
           <PanelSectionRow>
-            <Field label={strings.lastScan}>{scanned}</Field>
+            <Field label={strings.lastScan}>
+              <Value>{scanned}</Value>
+            </Field>
           </PanelSectionRow>
           <PanelSectionRow>
             <ButtonItem

@@ -120,3 +120,18 @@ def test_remove_does_nothing_while_a_library_is_missing(home, steam, tmp_path):
     result = cleanup.remove_shader_caches(home, [old], str(tmp_path / "cleanup.log"))
     assert os.path.exists(old)
     assert result["removed"] == []
+
+
+def test_remove_prefix_takes_one_leftover_prefix_and_nothing_else(home, steam, tmp_path):
+    library_file(steam, {steam: [71]})
+    prefix = cache(steam, "compatdata", 70, 3 * MB)
+    installed = cache(steam, "compatdata", 71)
+    shader = cache(steam, "shadercache", 72)
+    log = str(tmp_path / "cleanup.log")
+    for path in (installed, shader):
+        assert cleanup.remove_prefix(home, path, log)["removed"] == []
+    assert os.path.exists(installed) and os.path.exists(shader)
+    result = cleanup.remove_prefix(home, prefix, log)
+    assert not os.path.exists(prefix)
+    assert result["bytes"] == 3 * MB
+    assert result["removed"] == ["~/.local/share/Steam/steamapps/compatdata/70"]

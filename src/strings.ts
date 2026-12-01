@@ -36,7 +36,7 @@ export const strings = {
 
   notPlayedTitle: (months: number) => `Not played in ${months} ${months === 1 ? "month" : "months"}`,
   months: "Months",
-  couldFree: (count: number, size: string) => `${count} ${count === 1 ? "game" : "games"}, ${size} you could free`,
+  couldFree: (count: number, size: string) => `${count} ${count === 1 ? "game" : "games"}, ${size}`,
   lastPlayedOn: (date: string) => `Last played ${date}`,
   noPlayTime: (count: number, size: string) => `No play time recorded: ${count} ${count === 1 ? "game" : "games"}, ${size}`,
   noPlayTimeDescription: "Never played, or added by another Steam account. Not counted above.",
@@ -86,7 +86,10 @@ export const strings = {
   shaderCachesDescription: "Steam builds them again if the game comes back.",
   noShaderCaches: "No leftover shader caches",
   prefixesFound: (count: number, size: string) => `Proton prefixes: ${count}, ${size}`,
-  prefixesDescription: "May hold saves and settings, so Hoard only lists them and never removes them.",
+  prefixesDescription: "May hold saves and settings. Select one to remove it.",
+  removePrefixTitle: "Remove this Proton prefix?",
+  removePrefixDescription: (name: string, size: string) =>
+    `${name}, ${size}. Saves and settings kept in it are deleted for good. Saves in Steam Cloud stay in the cloud.`,
   appName: (appid: string) => `App ${appid}`,
   removeShaderCaches: (count: number, size: string) => `Remove ${count} shader ${count === 1 ? "cache" : "caches"} (${size})`,
   removeTitle: "Remove these shader caches?",
@@ -96,7 +99,7 @@ export const strings = {
   removed: (size: string, skipped: number) =>
     `Removed ${size}.${skipped ? ` Kept ${skipped} that no longer qualified.` : ""}`,
   cleanupFeature: "Clean-up",
-  cleanupFeatureDescription: "Finds leftover shader caches and Proton prefixes of games no longer installed.",
+  cleanupFeatureDescription: "Finds and removes leftover shader caches and Proton prefixes of games no longer installed.",
 
   gameOrNot: "Game or not",
   gameOrNotDescription: "Only games are counted and ranked. Disk totals take everything.",
