@@ -3,7 +3,7 @@
 All notable changes to Hoard. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.5.0] - 2026-12-02
 
 ### Added
 
@@ -21,6 +21,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - 0.4.0 said Proton prefixes are never removed. That is no longer true, see above.
 - **Not played** shows the games' total size without "you could free".
 - Values that wrap in the panel stay flush right.
+- A new description of Hoard in `package.json` and `plugin.json`, since it does more than sizes now.
 
 ## [0.4.0] - 2026-11-20
 
@@ -131,6 +132,7 @@ Not published. The first version, then called Non-Steam Sizes.
 - Those sizes in Steam's sort by size on disk and size filters.
 - Quick Access panel with totals and a rescan button.
 
+[0.5.0]: https://github.com/godvig/decky-hoard/releases/tag/v0.5.0
 [0.4.0]: https://github.com/godvig/decky-hoard/releases/tag/v0.4.0
 [0.3.2]: https://github.com/godvig/decky-hoard/releases/tag/v0.3.2
 [0.3.1]: https://github.com/godvig/decky-hoard/releases/tag/v0.3.1
