@@ -138,9 +138,14 @@ Steam syncs collections to the account, so note your own collections before thes
 - [ ] **Remove** opens a dialog with every path and the total. B cancels and nothing changes.
 - [ ] A removes them: the panel says how much was freed, the folders are gone, and
       `~/homebrew/settings/Hoard/cleanup.log` has one line per folder.
-- [ ] Proton prefixes have no remove button, only a list.
+- [ ] Proton prefixes have no button for all of them. Selecting one opens its own dialog with
+      the folder, the size and the warning about saves. B cancels and nothing changes.
+- [ ] A removes that one prefix: the folder is gone, the others are untouched, and
+      `cleanup.log` has one line for it.
+- [ ] No prefix of an installed game or of a current non-Steam shortcut is in the list.
 - [ ] With an SD card library and the card out: **Find leftovers** says the library is missing
-      and lists nothing.
+      and lists nothing, prefixes included. This matters most for prefixes, since they can
+      hold saves.
 - [ ] Launch a game whose shader cache was removed: it starts, and Steam builds the cache again.
 - [ ] D-pad: every row is reachable and **Support on Ko-fi** is still last.
 

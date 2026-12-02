@@ -3,6 +3,25 @@
 All notable changes to Hoard. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **Clean-up can remove a leftover Proton prefix.** Select one in the list, and a dialog names
+  its folder and size and says that saves and settings kept in it are deleted for good. One
+  prefix at a time, never all at once. The other rules are the same as for shader caches: the
+  app is installed nowhere and used by no shortcut, nothing while a library is missing, checked
+  again right before removal, never a symlink, and a line in `cleanup.log`.
+
+### Changed
+
+- A pile whose size or device name changes is renamed and keeps its Steam collection, so a tab
+  that points at it keeps working. Before, Hoard replaced the collection, which could break such tabs.
+  Replacing is still the fallback on a Steam that doesn't offer the name.
+- 0.4.0 said Proton prefixes are never removed. That is no longer true, see above.
+- **Not played** shows the games' total size without "you could free".
+- Values that wrap in the panel stay flush right.
+
 ## [0.4.0] - 2026-11-20
 
 ### Added

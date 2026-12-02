@@ -65,8 +65,8 @@ Decky looks for the installed Hoard to replace by the zip's file name.
 - **Short panel.** Biggest games, Not played and Mods each show one summary line, such as
   `Largest: XCOM 2, 206.7 GB`, until you open them, so the D-pad passes each list in one step.
 - **Clean-up.** Finds leftovers of games that are no longer installed: shader caches, which
-  Hoard can remove, and Proton prefixes, which it only lists because they can hold saves. See
-  [Clean-up](#clean-up).
+  Hoard removes together, and Proton prefixes, which it removes one at a time because they can
+  hold saves. See [Clean-up](#clean-up).
 - **Game or not.** A list in the panel of everything that isn't counted as a game, or that Hoard
   only guessed is one, each with a switch to count it or not. **Show more** lists the rest.
 - **Quick Access panel.** How many non-Steam games are sized, the shortcuts' total, the last scan time, and
@@ -117,7 +117,8 @@ reorders tabs. How Hoard handles them:
   games only.
 - **Quiet writes.** Hoard writes a pile only when its games changed, three seconds after the
   last change, so moving the size slider doesn't write on every step. A new size or device
-  name replaces Hoard's collection with a newly named one.
+  name renames Hoard's collection and keeps its id, so a tab that points at it keeps working.
+  On a Steam that doesn't offer the name, Hoard replaces the collection with a newly named one.
 - **Turning a pile off** removes its collection from Steam, on every device on the account,
   after you confirm. The games stay installed. Deleting a pile's collection in Steam yourself
   turns that pile off in Hoard.
@@ -133,13 +134,17 @@ This is the only part of Hoard that removes anything, and it follows these rules
 - **A dry run first.** **Find leftovers** lists what it found and changes nothing.
 - **Exact paths.** **Remove** shows every folder it will remove and the total, and waits for you
   to confirm.
-- **Shader caches only.** A folder in a library's `steamapps/shadercache` is removed only when
-  its appid is installed in no library and used by no non-Steam shortcut on any Steam account on
-  the device. Steam rebuilds a shader cache if the game comes back.
-- **Proton prefixes are never removed.** Folders in `steamapps/compatdata` for apps that aren't
-  installed are listed with their size, because a prefix can hold saves and settings that Steam
-  Cloud doesn't keep. Leftover prefixes often come from non-Steam shortcuts that were made again,
-  which gives them a new id.
+- **Only leftovers.** A folder in a library's `steamapps/shadercache` or `steamapps/compatdata`
+  qualifies only when its appid is installed in no library and used by no non-Steam shortcut on
+  any Steam account on the device. Game folders are never touched; removing a game is Steam's
+  own Uninstall.
+- **Shader caches go together.** Steam rebuilds a shader cache if the game comes back.
+- **Proton prefixes go one at a time.** A prefix can hold saves and settings that Steam Cloud
+  doesn't keep, and removing it deletes them for good. So there is no button for all of them:
+  you select one prefix, and its own dialog names the folder and says what is lost. If you
+  might play the game again and aren't sure its saves are in Steam Cloud, leave the prefix.
+  Leftover prefixes often come from non-Steam shortcuts that were made again, which gives them
+  a new id.
 - **Nothing while a library is missing.** If a library in `libraryfolders.vdf` isn't there, such
   as an SD card that isn't inserted, Clean-up lists nothing, since its games would look
   uninstalled.
@@ -191,7 +196,7 @@ switch it under **Game or not**, and open an issue with how the shortcut launche
 | Part | Files | Job |
 |---|---|---|
 | Update check | `updates.py` | Asks GitHub for the latest release's version and compares it with the installed one. Pure functions except the one request. |
-| Clean-up | `cleanup.py` | Finds leftover shader caches and Proton prefixes, and removes shader caches by the rules under Clean-up. The only code that deletes anything. |
+| Clean-up | `cleanup.py` | Finds leftover shader caches and Proton prefixes, and removes them by the rules under Clean-up. The only code that deletes anything. |
 | Classifier | `classify.py` | Decides what each entry is, and builds the counts, the biggest games, the not-played list and the game-or-not list from that. Pure functions. |
 | Scanner | `scanner.py` | Reads `shortcuts.vdf`, Steam's library folders and app manifests, Mod Organizer, OpenMW and Heroic config, and measures folders. Pure functions, no Decky imports. |
 | Backend | `main.py` | Decky plugin class. Runs the scan watcher in a thread, caches results, stores settings, emits `sizes_updated`. |
@@ -256,8 +261,12 @@ version in `package.json`, publishes a release with the zip attached.
 
 Hoard is about storage: how big each game really is, what takes the space, and what can go.
 
-- Finish the Gaming Mode checks in `docs/TEST-MATRIX.md` on more themes and storage setups.
-- Submission to the Decky store.
+- A page of its own for Hoard, so the lists get the whole screen and the Quick Access panel
+  shrinks to a summary.
+- Scan progress, and a list of the games Hoard couldn't size, with the reason.
+- A listing on [DeckyHub](https://deckyhub.com). Hoard is not headed for the Decky store, which
+  asks authors to state that generative AI didn't write most of the code (see below).
+- A recorded demo in place of the logo above.
 
 ## Support
 
