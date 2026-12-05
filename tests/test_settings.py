@@ -33,7 +33,7 @@ def plugin(tmp_path, monkeypatch, emitted):
 
 
 DEFAULTS = {"enabled": True, "sort_override": True, "size_label": True, "scan_shortcuts": True,
-            "biggest_games": True, "not_played": True, "mods_overview": True, "cleanup": True, "stale_months": 6,
+            "biggest_games": True, "not_played": True, "mods_overview": True, "cleanup": True, "remove_prefixes": False, "stale_months": 6,
             "pile_big": False, "pile_stale": False, "pile_modded": False, "pile_on_disk": False,
             "pile_big_gib": 50, "device_name": "", "pile_collections": {}, "kind_overrides": {}}
 
@@ -256,3 +256,22 @@ def test_clean_up_does_nothing_while_hoard_or_clean_up_is_off(plugin, tmp_path):
     result = asyncio.run(plugin.remove_shader_caches([path]))
     assert result["removed"] == ["~/.local/share/Steam/steamapps/shadercache/77"]
     assert (tmp_path / "cleanup.log").read_text().count("removed") == 1
+
+
+def test_a_prefix_is_removed_only_once_the_user_allows_it(plugin, tmp_path, monkeypatch):
+    home = tmp_path / "home"
+    steamapps = home / ".local/share/Steam/steamapps"
+    prefix = steamapps / "compatdata" / "88"
+    prefix.mkdir(parents=True)
+    (steamapps / "libraryfolders.vdf").write_text('"libraryfolders"\n{\n}\n')
+    monkeypatch.setattr(sys.modules["decky"], "DECKY_USER_HOME", str(home))
+    assert asyncio.run(plugin.get_settings())["remove_prefixes"] is False
+    assert asyncio.run(plugin.remove_prefix(str(prefix)))["removed"] == []
+    assert prefix.is_dir()
+    asyncio.run(plugin.set_setting("remove_prefixes", True))
+    for key in ("cleanup", "enabled"):
+        asyncio.run(plugin.set_setting(key, False))
+        assert asyncio.run(plugin.remove_prefix(str(prefix)))["removed"] == []
+        asyncio.run(plugin.set_setting(key, True))
+    assert asyncio.run(plugin.remove_prefix(str(prefix)))["removed"] == ["~/.local/share/Steam/steamapps/compatdata/88"]
+    assert not prefix.exists()

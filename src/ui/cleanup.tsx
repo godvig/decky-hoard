@@ -5,6 +5,7 @@ import { findLeftovers, removePrefix, removeShaderCaches } from "../backend";
 import { formatBytes, Leftover, Leftovers, RemoveResult } from "../sizes";
 import { appOverview } from "../sortOverride";
 import { strings } from "../strings";
+import { useSettings } from "./hooks";
 
 function leftoverName(leftover: Leftover) {
   return appOverview(Number(leftover.appid))?.display_name || strings.appName(leftover.appid);
@@ -26,6 +27,7 @@ export function CleanUp() {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<RemoveResult | null>(null);
   const [showPrefixes, setShowPrefixes] = useState(false);
+  const mayRemovePrefixes = useSettings().remove_prefixes;
 
   const look = async () => {
     setBusy(true);
@@ -118,7 +120,7 @@ export function CleanUp() {
               <ButtonItem
                 layout="below"
                 label={strings.prefixesFound(found.prefixes.length, formatBytes(found.prefix_bytes))}
-                description={strings.prefixesDescription}
+                description={mayRemovePrefixes ? strings.prefixesDescription : strings.prefixesListedOnly}
                 onClick={() => setShowPrefixes(!showPrefixes)}
               >
                 {showPrefixes ? strings.hide : strings.showGames(found.prefixes.length)}
@@ -127,7 +129,7 @@ export function CleanUp() {
           )}
           {showPrefixes &&
             found.prefixes.map((leftover) => (
-              <LeftoverRow key={leftover.path} leftover={leftover} onActivate={busy ? undefined : () => confirmPrefix(leftover)} />
+              <LeftoverRow key={leftover.path} leftover={leftover} onActivate={busy || !mayRemovePrefixes ? undefined : () => confirmPrefix(leftover)} />
             ))}
         </>
       )}

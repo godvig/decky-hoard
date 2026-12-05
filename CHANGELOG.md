@@ -14,6 +14,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Removing a Proton prefix now needs **Remove Proton prefixes** under Features, which is off by
+  default. In 0.5.0 any listed prefix could be selected and removed after its dialog. Prefixes
+  can hold saves, so the safe state is the default one.
 - The game page shows `(no mods)` and `(mods —)` no more: a game without mods found shows its
   size alone, and `game + mods` only when there are mods.
 - **Game or not** is now **What counts as a game**, and lists the entries Hoard guessed first,

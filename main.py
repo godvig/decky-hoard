@@ -27,6 +27,8 @@ DEFAULT_SETTINGS = {"enabled": True, "sort_override": True, "size_label": True, 
                     "not_played": True,
                     "mods_overview": True,
                     "cleanup": True,
+                    # A prefix can hold saves, so removing one waits for the user to allow it.
+                    "remove_prefixes": False,
                     # How long a game must go unplayed to show under "Not played".
                     "stale_months": 6,
                     # Piles: Steam collections Hoard makes, each off until turned on.
@@ -215,7 +217,8 @@ class Plugin:
     async def remove_prefix(self, path):
         """Remove one Proton prefix the user confirmed, as far as the rules still allow."""
         settings = self._load_settings()
-        if not (settings["enabled"] and settings["cleanup"]) or not isinstance(path, str):
+        allowed = settings["enabled"] and settings["cleanup"] and settings["remove_prefixes"]
+        if not allowed or not isinstance(path, str):
             return {"removed": [], "bytes": 0, "skipped": [], "missing": []}
         log = os.path.join(decky.DECKY_PLUGIN_SETTINGS_DIR, CLEANUP_LOG_NAME)
         result = await asyncio.to_thread(cleanup.remove_prefix, decky.DECKY_USER_HOME, path, log)

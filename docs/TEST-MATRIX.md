@@ -131,7 +131,9 @@ Steam syncs collections to the account, so note your own collections before thes
 - [ ] **Remove** opens a dialog with every path and the total. B cancels and nothing changes.
 - [ ] A removes them: the panel says how much was freed, the folders are gone, and
       `~/homebrew/settings/Hoard/cleanup.log` has one line per folder.
-- [ ] Proton prefixes have no button for all of them. Selecting one opens its own dialog with
+- [ ] Fresh install: **Remove Proton prefixes** under Features is off, prefixes are listed, and
+      selecting one does nothing. The description says where to turn removal on.
+- [ ] With **Remove Proton prefixes** on: Proton prefixes have no button for all of them. Selecting one opens its own dialog with
       the folder, the size and the warning about saves. B cancels and nothing changes.
 - [ ] A removes that one prefix: the folder is gone, the others are untouched, and
       `cleanup.log` has one line for it.

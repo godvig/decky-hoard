@@ -14,6 +14,8 @@ export interface Settings {
   not_played: boolean;
   mods_overview: boolean;
   cleanup: boolean;
+  // A Proton prefix can hold saves, so removing one is off until the user allows it.
+  remove_prefixes: boolean;
   pile_big: boolean;
   pile_stale: boolean;
   pile_modded: boolean;
@@ -37,6 +39,7 @@ export const DEFAULT_SETTINGS: Settings = {
   not_played: true,
   mods_overview: true,
   cleanup: true,
+  remove_prefixes: false,
   pile_big: false,
   pile_stale: false,
   pile_modded: false,

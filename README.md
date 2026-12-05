@@ -67,8 +67,8 @@ Decky looks for the installed Hoard to replace by the zip's file name.
 - **Short panel.** Biggest games, Not played and Mods each show one summary line, such as
   `Largest: XCOM 2, 206.7 GB`, until you open them, so the D-pad passes each list in one step.
 - **Clean-up.** Finds leftovers of games that are no longer installed: shader caches, which
-  Hoard removes together, and Proton prefixes, which it removes one at a time because they can
-  hold saves. See [Clean-up](#clean-up).
+  Hoard removes together, and Proton prefixes, which it only lists until you turn on **Remove
+  Proton prefixes**, because they can hold saves. See [Clean-up](#clean-up).
 - **What counts as a game.** A list in the panel, each entry with a switch to count it as a game
   or not: first what Hoard only guessed is a game, then what you set yourself, then the other
   apps, emulators and tools. **Show more** lists the rest.
@@ -138,9 +138,10 @@ This is the only part of Hoard that removes anything, and it follows these rules
   any Steam account on the device. Game folders are never touched; removing a game is Steam's
   own Uninstall.
 - **Shader caches go together.** Steam rebuilds a shader cache if the game comes back.
-- **Proton prefixes go one at a time.** A prefix can hold saves and settings that Steam Cloud
-  doesn't keep, and removing it deletes them for good. So there is no button for all of them:
-  you select one prefix, and its own dialog names the folder and says what is lost. If you
+- **Proton prefixes are only listed, unless you allow more.** A prefix can hold saves and
+  settings that Steam Cloud doesn't keep, and removing it deletes them for good. **Remove Proton
+  prefixes** under Features is off by default. With it on there is still no button for all of
+  them: you select one prefix, and its own dialog names the folder and says what is lost. If you
   might play the game again and aren't sure its saves are in Steam Cloud, leave the prefix.
   Leftover prefixes often come from non-Steam shortcuts that were made again, which gives them
   a new id.

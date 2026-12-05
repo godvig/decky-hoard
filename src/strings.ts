@@ -90,6 +90,10 @@ export const strings = {
   noShaderCaches: "No leftover shader caches",
   prefixesFound: (count: number, size: string) => `Proton prefixes: ${count}, ${size}`,
   prefixesDescription: "May hold saves and settings. Select one to remove it.",
+  prefixesListedOnly: "May hold saves and settings, so they are only listed. To remove one, turn on Remove Proton prefixes under Features.",
+  removePrefixes: "Remove Proton prefixes",
+  removePrefixesDescription:
+    "Lets Clean-up remove a leftover prefix, one at a time, after you confirm. Saves and settings kept in it are deleted for good.",
   removePrefixTitle: "Remove this Proton prefix?",
   removePrefixDescription: (name: string, size: string) =>
     `${name}, ${size}. Saves and settings kept in it are deleted for good. Saves in Steam Cloud stay in the cloud.`,
@@ -102,7 +106,7 @@ export const strings = {
   removed: (size: string, skipped: number) =>
     `Removed ${size}.${skipped ? ` Kept ${skipped} that no longer qualified.` : ""}`,
   cleanupFeature: "Clean-up",
-  cleanupFeatureDescription: "Finds and removes leftover shader caches and Proton prefixes of games no longer installed.",
+  cleanupFeatureDescription: "Finds leftover shader caches and Proton prefixes of games no longer installed, and removes the caches.",
 
   gameOrNot: "What counts as a game",
   gameOrNotDescription:
