@@ -5,6 +5,13 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **A page of its own.** **Open Hoard** in Quick Access opens a full-screen page with a sidebar:
+  Overview, Biggest games, Not played, Mods, Clean-up, Piles, What counts as a game and Features.
+  The lists are no longer folded, and the device name is typed on the page rather than in the
+  narrow panel. If Steam's sidebar can't be found, the page shows one long column instead.
+
 ### Removed
 
 - **Check for updates** and the Updates section. Hoard now makes no network requests at all.
@@ -21,9 +28,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
   size alone, and `game + mods` only when there are mods.
 - **Game or not** is now **What counts as a game**, and lists the entries Hoard guessed first,
   then the ones you set, then the other apps, emulators and tools.
-- The settings come last in the panel: What counts as a game, Features and Updates now sit
-  below Clean-up and Piles, so the D-pad reaches what Hoard found before its switches.
-- **Last scan** and **Last checked** show how long ago, such as `5 minutes ago` or `1 day ago`,
+- The Quick Access panel is short: Enable Hoard, the scan status, **Open Hoard**, and the Ko-fi
+  row. Everything else moved to the page, with the settings last in its sidebar.
+- **Last scan** shows how long ago, such as `5 minutes ago` or `1 day ago`,
   instead of a full date and time that wrapped onto two lines.
 
 ## [0.5.0] - 2026-12-02

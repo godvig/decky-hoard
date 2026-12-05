@@ -12,8 +12,9 @@ game page, and Steam's own sort by size on disk.
 
 ## Install
 
-Hoard is distributed as a zip on [GitHub Releases](https://github.com/godvig/decky-hoard/releases),
-not through the Decky store. You need Decky Loader 3 with developer mode on.
+Hoard is distributed as a zip on [GitHub Releases](https://github.com/godvig/decky-hoard/releases)
+and listed on [DeckyHub](https://deckyhub.com). It is not in the Decky store yet. For the zip you
+need Decky Loader 3 with developer mode on.
 
 1. Open Quick Access → Decky → the gear icon, and turn on **Developer mode** under General.
 2. Open the **Developer** page in Decky's settings. Under Third-Party Plugins, either:
@@ -42,7 +43,10 @@ Decky looks for the installed Hoard to replace by the zip's file name.
   [Where Hoard looks for mods](#where-hoard-looks-for-mods). The game page mentions mods only
   when it found some, so a game no rule covers, such as a ROM or a folder game, is never shown
   as having none.
-- **Mods overview.** The games with mods in the panel, most mods first, each with the mods' size,
+- **A page of its own.** **Open Hoard** in Quick Access opens a full-screen page with a sidebar:
+  Overview, Biggest games, Not played, Mods, Clean-up, Piles, What counts as a game and Features.
+  Everything below that says "on the page" lives there.
+- **Mods overview.** The games with mods on the page, most mods first, each with the mods' size,
   their share of the game, and where they are. Press A on a game for each folder and its size.
 - **Library sort and filters.** Steam's sort by size on disk and its size filters include
   non-Steam games and mods. This changes Steam's numbers in memory only, never in Steam's files,
@@ -50,7 +54,7 @@ Decky looks for the installed Hoard to replace by the zip's file name.
 - **Only games are counted.** Hoard sorts every entry into game, app, emulator or tool, and
   counts and rankings take only games: `Sized 160 of 161 games`, not 169 of 192. Disk totals
   still take everything. See [What counts as a game](#what-counts-as-a-game).
-- **Biggest games.** The ten largest games in the panel, mods included, from Steam and non-Steam
+- **Biggest games.** The ten largest games on the page, mods included, from Steam and non-Steam
   alike, with where each one comes from. Select one to open its game page.
 - **Not played in X months.** Installed games you haven't played for a number of months that
   you choose (1 to 36, 6 by default), largest first, and how much space they take together.
@@ -64,18 +68,16 @@ Decky looks for the installed Hoard to replace by the zip's file name.
   **Over 50 GB** (the size is yours to set), **Not played in X months**, **Has mods** and
   **On disk**, which holds every installed game, family-shared and non-Steam ones included. Turn
   each one on by itself. See [Piles](#piles).
-- **Short panel.** Biggest games, Not played and Mods each show one summary line, such as
-  `Largest: XCOM 2, 206.7 GB`, until you open them, so the D-pad passes each list in one step.
 - **Clean-up.** Finds leftovers of games that are no longer installed: shader caches, which
   Hoard removes together, and Proton prefixes, which it only lists until you turn on **Remove
   Proton prefixes**, because they can hold saves. See [Clean-up](#clean-up).
-- **What counts as a game.** A list in the panel, each entry with a switch to count it as a game
+- **What counts as a game.** A list on the page, each entry with a switch to count it as a game
   or not: first what Hoard only guessed is a game, then what you set yourself, then the other
   apps, emulators and tools. **Show more** lists the rest.
-- **Quick Access panel.** How many non-Steam games are sized, the shortcuts' total, the last scan time, and
-  **Rescan now**. Under **Features**, each feature has its own switch: the size on the game
+- **Quick Access panel.** How many non-Steam games are sized, the shortcuts' total, the last scan time,
+  **Rescan now** and **Open Hoard**. Under **Features** on the page, each feature has its own switch: the size on the game
   page, **Include mods in sorting**, **Non-Steam scanning**, **Biggest games**, **Not played**,
-  **Mods** and **Clean-up**. Piles have their own section. With non-Steam scanning off,
+  **Mods**, **Clean-up** and **Remove Proton prefixes**. Piles have their own area. With non-Steam scanning off,
   shortcuts are neither measured nor shown; their last sizes are kept and refreshed when it's
   turned back on.
 - **Enable Hoard.** The switch at the top of the panel. Off, Hoard changes nothing in Steam:
@@ -200,7 +202,7 @@ launches.
 | Classifier | `classify.py` | Decides what each entry is, and builds the counts, the biggest games, the not-played list and the game-or-not list from that. Pure functions. |
 | Scanner | `scanner.py` | Reads `shortcuts.vdf`, Steam's library folders and app manifests, Mod Organizer, OpenMW and Heroic config, and measures folders. Pure functions, no Decky imports. |
 | Backend | `main.py` | Decky plugin class. Runs the scan watcher in a thread, caches results, stores settings, emits `sizes_updated`. |
-| Frontend | `src/` | `index.tsx` wires up the plugin and the Quick Access panel, `gamePage.tsx` patches the game page route, `sortOverride.ts` changes Steam's size fields, `sizes.ts` holds formatting and state, `settings.ts` decides which features are on, `strings.ts` holds every UI string. |
+| Frontend | `src/` | `index.tsx` wires up the plugin, `route.ts` adds the page's route, `ui/` holds one file per area plus the panel and the page, `actions.ts` is what they all do, `backend.ts` lists the backend calls, `gamePage.tsx` patches the game page route, `sortOverride.ts` changes Steam's size fields, `sizes.ts` holds formatting and state, `settings.ts` decides which features are on, `strings.ts` holds every UI string. |
 
 The backend writes `sizes.json` and `settings.json` to `DECKY_PLUGIN_SETTINGS_DIR`, which Decky
 puts at `~/homebrew/settings/Hoard/`. The frontend asks for the cache when it loads and again
@@ -250,12 +252,10 @@ version in `package.json`, publishes a release with the zip attached.
 
 Hoard is about storage: how big each game really is, what takes the space, and what can go.
 
-- A page of its own for Hoard, so the lists get the whole screen and the Quick Access panel
-  shrinks to a summary.
-- Scan progress, and a list of the games Hoard couldn't size, with the reason.
-- A listing on [DeckyHub](https://deckyhub.com). Hoard is not headed for the Decky store, which
-  asks authors to state that generative AI didn't write most of the code (see below).
+- A summary at the top of the panel, and a list of the games Hoard couldn't size, with the reason.
 - A recorded demo in place of the logo above.
+- 1.0, and a submission to the Decky store with the AI assistance stated openly (see below).
+- After 1.0: scan progress, and a way from Not played to Steam's own uninstall dialog.
 
 ## Support
 
