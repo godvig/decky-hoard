@@ -263,6 +263,17 @@ class Plugin:
                           len(result["removed"]), result["bytes"], len(result["skipped"]))
         return result
 
+    async def remove_prefix(self, path):
+        """Remove one Proton prefix the user confirmed, as far as the rules still allow."""
+        settings = self._load_settings()
+        if not (settings["enabled"] and settings["cleanup"]) or not isinstance(path, str):
+            return {"removed": [], "bytes": 0, "skipped": [], "missing": []}
+        log = os.path.join(decky.DECKY_PLUGIN_SETTINGS_DIR, CLEANUP_LOG_NAME)
+        result = await asyncio.to_thread(cleanup.remove_prefix, decky.DECKY_USER_HOME, path, log)
+        decky.logger.info("clean-up removed %d Proton prefixes, %d bytes, skipped %d",
+                          len(result["removed"]), result["bytes"], len(result["skipped"]))
+        return result
+
     async def set_pile_collection(self, key, collection_id, name):
         """Remember the collection Steam made for a pile, or forget it with an id of None."""
         settings = self._load_settings()

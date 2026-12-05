@@ -4,12 +4,13 @@ import { AppLike, CollectionLike, CollectionStoreLike, collectionStoreOf, remove
 import { Pile } from "./sizes";
 
 // A stand-in for Steam's collection store that records every write.
-function fakeStore() {
+function fakeStore(withNames = true) {
   const collections = new Map<string, CollectionLike>();
   const writes: string[] = [];
   let next = 1;
-  const collection = (id: string, apps: AppLike[]): CollectionLike => ({
+  const collection = (id: string, apps: AppLike[], name?: string): CollectionLike => ({
     id,
+    ...(name === undefined ? {} : { m_strName: name }),
     allApps: [...apps],
     AddApps(added) {
       this.allApps.push(...added);
@@ -22,7 +23,7 @@ function fakeStore() {
     },
   });
   const store: CollectionStoreLike = {
-    NewUnsavedCollection: (_name, _filter, apps) => collection(`uc-${next++}`, apps),
+    NewUnsavedCollection: (name, _filter, apps) => collection(`uc-${next++}`, apps, withNames ? name : undefined),
     async SaveCollection(c) {
       collections.set(c.id, c);
       writes.push(`create ${c.id}`);
@@ -72,7 +73,20 @@ describe("syncPile", () => {
     expect(fake.collections.get("uc-1")?.allApps.map((app) => app.appid).sort()).toEqual([11, 12]);
   });
 
-  it("replaces its own collection when the pile's name changes", async () => {
+  it("renames its own collection in place when the pile's name changes", async () => {
+    await syncPile(fake.store, pile(["10"]), overviewOf);
+    const result = await syncPile(
+      fake.store,
+      pile(["10"], { name: "Over 80 GB · Den (Hoard)", collection: { id: "uc-1", name: "Over 50 GB · Den (Hoard)" } }),
+      overviewOf,
+    );
+    expect(fake.writes).toEqual(["create uc-1", "save uc-1"]);
+    expect(fake.collections.get("uc-1")?.m_strName).toBe("Over 80 GB · Den (Hoard)");
+    expect(result).toEqual({ kind: "renamed", collection: { id: "uc-1", name: "Over 80 GB · Den (Hoard)" } });
+  });
+
+  it("replaces its own collection when Steam offers no name to change", async () => {
+    fake = fakeStore(false);
     await syncPile(fake.store, pile(["10"]), overviewOf);
     const result = await syncPile(
       fake.store,

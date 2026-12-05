@@ -27,4 +27,5 @@ export const setLastPlayed = callable<[times: Record<string, number>], boolean>(
 export const setCountsAsGame = callable<[appid: string, counts: boolean], SizesState>("set_counts_as_game");
 export const findLeftovers = callable<[], Leftovers>("find_leftovers");
 export const removeShaderCaches = callable<[paths: string[]], RemoveResult>("remove_shader_caches");
+export const removePrefix = callable<[path: string], RemoveResult>("remove_prefix");
 export const setPileCollection = callable<[key: PileKey, id: string | null, name: string], unknown>("set_pile_collection");

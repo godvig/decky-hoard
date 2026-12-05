@@ -43,7 +43,7 @@ async function syncPiles() {
   try {
     for (const [key, pile] of on) {
       const result = await syncPile(collections, pile, appOverview);
-      if (result.kind === "made") await setPileCollection(key, result.collection.id, result.collection.name);
+      if (result.kind === "made" || result.kind === "renamed") await setPileCollection(key, result.collection.id, result.collection.name);
       if (result.kind === "gone") {
         await setPileCollection(key, null, "");
         await setSetting(`pile_${key}`, false);

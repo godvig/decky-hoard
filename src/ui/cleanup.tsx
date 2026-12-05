@@ -1,16 +1,19 @@
 import { ButtonItem, ConfirmModal, Field, PanelSectionRow, showModal } from "@decky/ui";
 import { useState } from "react";
 
-import { findLeftovers, removeShaderCaches } from "../backend";
+import { findLeftovers, removePrefix, removeShaderCaches } from "../backend";
 import { formatBytes, Leftover, Leftovers, RemoveResult } from "../sizes";
 import { appOverview } from "../sortOverride";
 import { strings } from "../strings";
 
-function LeftoverRow({ leftover }: { leftover: Leftover }) {
-  const name = appOverview(Number(leftover.appid))?.display_name || strings.appName(leftover.appid);
+function leftoverName(leftover: Leftover) {
+  return appOverview(Number(leftover.appid))?.display_name || strings.appName(leftover.appid);
+}
+
+function LeftoverRow({ leftover, onActivate }: { leftover: Leftover; onActivate?: () => void }) {
   return (
     <PanelSectionRow>
-      <Field label={name} description={leftover.shown} focusable indentLevel={1}>
+      <Field label={leftoverName(leftover)} description={leftover.shown} focusable indentLevel={1} onActivate={onActivate} onClick={onActivate}>
         {formatBytes(leftover.bytes)}
       </Field>
     </PanelSectionRow>
@@ -35,6 +38,27 @@ export function CleanUp() {
     setFound(await findLeftovers());
     setBusy(false);
   };
+  const removeOnePrefix = async (leftover: Leftover) => {
+    setBusy(true);
+    setResult(await removePrefix(leftover.path));
+    setFound(await findLeftovers());
+    setBusy(false);
+  };
+  // A prefix may hold saves, so each one is confirmed on its own.
+  const confirmPrefix = (leftover: Leftover) =>
+    showModal(
+      <ConfirmModal
+        strTitle={strings.removePrefixTitle}
+        strDescription={
+          <>
+            <div style={{ fontSize: "0.85em", wordBreak: "break-all" }}>{leftover.shown}</div>
+            <p>{strings.removePrefixDescription(leftoverName(leftover), formatBytes(leftover.bytes))}</p>
+          </>
+        }
+        strOKButtonText={strings.remove}
+        onOK={() => removeOnePrefix(leftover)}
+      />,
+    );
   const confirm = (leftovers: Leftover[], bytes: number) =>
     showModal(
       <ConfirmModal
@@ -101,7 +125,10 @@ export function CleanUp() {
               </ButtonItem>
             </PanelSectionRow>
           )}
-          {showPrefixes && found.prefixes.map((leftover) => <LeftoverRow key={leftover.path} leftover={leftover} />)}
+          {showPrefixes &&
+            found.prefixes.map((leftover) => (
+              <LeftoverRow key={leftover.path} leftover={leftover} onActivate={busy ? undefined : () => confirmPrefix(leftover)} />
+            ))}
         </>
       )}
     </>

@@ -5,7 +5,7 @@
   "api_version": 1,
   "publish": {
     "tags": ["library", "storage"],
-    "description": "Shows size on disk, including mods, on the game page for Steam and non-Steam games.",
+    "description": "See how big every game really is, mods included, and clear out what you no longer need.",
     "image": "https://raw.githubusercontent.com/godvig/decky-hoard/main/assets/store.png"
   }
 }

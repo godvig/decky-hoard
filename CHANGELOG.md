@@ -16,6 +16,26 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - **Last scan** and **Last checked** show how long ago, such as `5 minutes ago` or `1 day ago`,
   instead of a full date and time that wrapped onto two lines.
 
+## [0.5.0] - 2026-12-02
+
+### Added
+
+- **Clean-up can remove a leftover Proton prefix.** Select one in the list, and a dialog names
+  its folder and size and says that saves and settings kept in it are deleted for good. One
+  prefix at a time, never all at once. The other rules are the same as for shader caches: the
+  app is installed nowhere and used by no shortcut, nothing while a library is missing, checked
+  again right before removal, never a symlink, and a line in `cleanup.log`.
+
+### Changed
+
+- A pile whose size or device name changes is renamed and keeps its Steam collection, so a tab
+  that points at it keeps working. Before, Hoard replaced the collection, which could break such tabs.
+  Replacing is still the fallback on a Steam that doesn't offer the name.
+- 0.4.0 said Proton prefixes are never removed. That is no longer true, see above.
+- **Not played** shows the games' total size without "you could free".
+- Values that wrap in the panel stay flush right.
+- A new description of Hoard in `package.json` and `plugin.json`, since it does more than sizes now.
+
 ## [0.4.0] - 2026-11-20
 
 ### Added
@@ -125,6 +145,7 @@ Not published. The first version, then called Non-Steam Sizes.
 - Those sizes in Steam's sort by size on disk and size filters.
 - Quick Access panel with totals and a rescan button.
 
+[0.5.0]: https://github.com/godvig/decky-hoard/releases/tag/v0.5.0
 [0.4.0]: https://github.com/godvig/decky-hoard/releases/tag/v0.4.0
 [0.3.2]: https://github.com/godvig/decky-hoard/releases/tag/v0.3.2
 [0.3.1]: https://github.com/godvig/decky-hoard/releases/tag/v0.3.1

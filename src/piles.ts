@@ -17,6 +17,9 @@ export interface CollectionLike {
   AddApps(apps: AppLike[]): void;
   RemoveApps(apps: AppLike[]): void;
   Save(): Promise<void>;
+  // Steam keeps the name here and saves it with the collection. Optional, so a Steam
+  // without it still works: Hoard then replaces the collection instead.
+  m_strName?: string;
 }
 
 export interface CollectionStoreLike {
@@ -30,6 +33,8 @@ export interface CollectionStoreLike {
 export type SyncResult =
   | { kind: "kept"; collection: PileCollection }
   | { kind: "made"; collection: PileCollection }
+  // Same collection, new name: tabs and shortcuts that point at its id keep working.
+  | { kind: "renamed"; collection: PileCollection }
   // The user deleted Hoard's collection in Steam: take that as turning the pile off.
   | { kind: "gone" };
 
@@ -72,22 +77,28 @@ export async function syncPile(
   const existing = store.GetCollection(pile.collection.id);
   if (existing === null) return { kind: "gone" };
   if (!isCollection(existing)) throw new Error("Steam's collection doesn't look as Hoard expects");
-  // A new threshold or device name makes a new name. Hoard owns this collection, so it can
-  // replace it rather than rename it through a field Steam doesn't offer for that.
+  // A new threshold or device name makes a new name. Renaming keeps the id, so a tab
+  // plugin that points at the collection keeps working. Replacing it is the fallback.
+  let renamed = false;
   if (pile.collection.name !== pile.name) {
-    await store.DeleteCollection(existing.id);
-    return make(store, pile, apps);
+    if (typeof existing.m_strName !== "string") {
+      await store.DeleteCollection(existing.id);
+      return make(store, pile, apps);
+    }
+    existing.m_strName = pile.name;
+    renamed = true;
   }
 
   const have = new Set(existing.allApps.map((app) => String(app.appid)));
   const want = new Set(pile.appids);
   const added = apps.filter((app) => !have.has(String(app.appid)));
   const removed = existing.allApps.filter((app) => !want.has(String(app.appid)));
-  if (added.length || removed.length) {
+  if (added.length || removed.length || renamed) {
     existing.AddApps(added);
     existing.RemoveApps(removed);
     await existing.Save();
   }
+  if (renamed) return { kind: "renamed", collection: { id: existing.id, name: pile.name } };
   return { kind: "kept", collection: pile.collection };
 }
 

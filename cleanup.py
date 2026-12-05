@@ -1,14 +1,16 @@
-"""Leftover shader caches that Hoard may remove, and leftover Proton prefixes it only lists.
+"""Leftover shader caches and Proton prefixes that Hoard may remove.
 
 This is the one place Hoard deletes anything. The rules, all checked again right before a
 removal rather than taken from an earlier list:
 
-- Only folders directly in a library's steamapps/shadercache, named by an appid that no
-  library lists as installed and no shortcut on any Steam account on the device uses.
+- Only folders directly in a library's steamapps/shadercache or steamapps/compatdata,
+  named by an appid that no library lists as installed and no shortcut on any Steam
+  account on the device uses.
 - Nothing at all while a library in libraryfolders.vdf is missing, such as an SD card that
   isn't inserted, since its games would look uninstalled.
-- Never a symlink, and never compatdata: a Proton prefix can hold saves and settings, so
-  prefixes are listed with their size and left alone.
+- Never a symlink.
+- A Proton prefix can hold saves and settings, so it is removed one at a time, each after
+  its own confirmation that says so. Shader caches can go together.
 - Game folders are never touched; removing a game is Steam's own Uninstall.
 """
 
@@ -111,21 +113,24 @@ def find(home: str) -> dict:
             "prefix_bytes": sum(entry["bytes"] for entry in prefixes)}
 
 
-def remove_shader_caches(home: str, paths: list[str], log_path: str) -> dict:
-    """Remove the given shader caches, but only those a fresh find still lists.
+def remove_leftovers(home: str, kind: str, paths: list[str], log_path: str) -> dict:
+    """Remove the given leftovers of one kind, but only those a fresh find still lists.
 
-    The list the user confirmed may be minutes old: a game installed since then is kept.
+    kind is "shadercache" or "compatdata". The list the user confirmed may be minutes old:
+    a game installed since then is kept.
     """
+    if kind not in ("shadercache", "compatdata"):
+        return {"removed": [], "bytes": 0, "skipped": list(paths), "missing": []}
     fresh = find(home)
     if not fresh["ok"]:
         return {"removed": [], "bytes": 0, "skipped": list(paths), "missing": fresh["missing"]}
-    allowed = {entry["path"]: entry for entry in fresh["shader"]}
+    allowed = {entry["path"]: entry for entry in fresh["shader" if kind == "shadercache" else "prefixes"]}
     removed, skipped = [], []
     with open(log_path, "a") as log:
         for path in paths:
             entry = allowed.get(path)
-            # Checked once more right here: a plain folder directly in a shadercache folder.
-            if entry is None or os.path.islink(path) or os.path.basename(os.path.dirname(path)) != "shadercache":
+            # Checked once more right here: a plain folder directly in a folder of this kind.
+            if entry is None or os.path.islink(path) or os.path.basename(os.path.dirname(path)) != kind:
                 skipped.append(path)
                 continue
             stamp = time.strftime("%Y-%m-%d %H:%M:%S")
@@ -140,3 +145,12 @@ def remove_shader_caches(home: str, paths: list[str], log_path: str) -> dict:
             log.write(f"{stamp}\tremoved\t{entry['bytes']}\t{path}\n")
     return {"removed": [entry["shown"] for entry in removed], "bytes": sum(entry["bytes"] for entry in removed),
             "skipped": [scanner._shown_path(path, home) for path in skipped], "missing": []}
+
+
+def remove_shader_caches(home: str, paths: list[str], log_path: str) -> dict:
+    return remove_leftovers(home, "shadercache", paths, log_path)
+
+
+def remove_prefix(home: str, path: str, log_path: str) -> dict:
+    """One Proton prefix, which may hold saves: the user confirms each on its own."""
+    return remove_leftovers(home, "compatdata", [path], log_path)

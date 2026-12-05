@@ -1,7 +1,7 @@
 // Rows used by both the Quick Access panel and the Hoard page.
 
 import { ButtonItem, Field, PanelSectionRow, ToggleField } from "@decky/ui";
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 
 import { changeSetting, openGamePage, refresh } from "../actions";
 import { rescan } from "../backend";
@@ -9,6 +9,11 @@ import { shownState, Switch } from "../settings";
 import { formatBytes, RankedGame, relativeTime, totalBytes } from "../sizes";
 import { strings } from "../strings";
 import { useSettings, useSizes } from "./hooks";
+
+// A value that wraps stays flush right, in line with the shorter values below it.
+export function Value({ children }: { children: ReactNode }) {
+  return <div style={{ textAlign: "right" }}>{children}</div>;
+}
 
 export function EnableToggle() {
   const settings = useSettings();
@@ -65,10 +70,14 @@ export function ScanStatus() {
       {settings.scan_shortcuts ? (
         <>
           <PanelSectionRow>
-            <Field label={strings.sized}>{strings.sizedOf(counts.sized_shortcut_games, counts.shortcut_games)}</Field>
+            <Field label={strings.sized}>
+              <Value>{strings.sizedOf(counts.sized_shortcut_games, counts.shortcut_games)}</Value>
+            </Field>
           </PanelSectionRow>
           <PanelSectionRow>
-            <Field label={strings.total}>{formatBytes(totalBytes(shown))}</Field>
+            <Field label={strings.total}>
+              <Value>{formatBytes(totalBytes(shown))}</Value>
+            </Field>
           </PanelSectionRow>
         </>
       ) : (
@@ -77,7 +86,9 @@ export function ScanStatus() {
         </PanelSectionRow>
       )}
       <PanelSectionRow>
-        <Field label={strings.lastScan}>{scanned}</Field>
+        <Field label={strings.lastScan}>
+          <Value>{scanned}</Value>
+        </Field>
       </PanelSectionRow>
       <PanelSectionRow>
         <ButtonItem
