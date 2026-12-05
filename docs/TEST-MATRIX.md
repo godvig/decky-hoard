@@ -38,20 +38,9 @@ Quick Access panel (since Enable Hoard and Features):
       (a modded Steam game sorts by its base size when off), Non-Steam scanning (the panel says
       it's off, shortcuts lose their size in the sort, and turning it on starts a scan).
 - [ ] D-pad down from the top of the panel: Enable Hoard, Rescan now, the lists, Clean-up, Piles,
-      then the settings (What counts as a game, Features and its switches when shown, Updates), and
+      then the settings (What counts as a game, Features and its switches when shown), and
       **Support on Ko-fi** last. Focus never lands on the version.
 - [ ] **Support on Ko-fi** closes Quick Access and opens the Ko-fi page in Steam's browser. B goes back.
-
-Update check:
-
-- [ ] Fresh install: **Check for updates** is off and no Updates section shows.
-- [ ] Turn it on: the Updates section appears and a check runs at once. On the latest release it
-      says `Up to date (vX.Y.Z)` with the time of the check.
-- [ ] With an older Hoard installed: `Update available: vX.Y.Z` and the install steps show.
-      **Open release page** closes Quick Access and opens that release on GitHub. B goes back.
-- [ ] Offline (Wi-Fi off), press **Check now**: no error, the label and last check stay as they were.
-- [ ] Turn **Enable Hoard** off: the Updates section goes away, and no check runs.
-- [ ] D-pad: **Support on Ko-fi** is still the last item you can focus.
 
 ## If something fails, paste back
 
@@ -174,11 +163,11 @@ Steam syncs collections to the account, so note your own collections before thes
 - [ ] Switch a guessed entry: it moves to the "set by you" group, and the switch keeps focus or the
       D-pad still reaches the rows around it.
 - [ ] Panel order, top to bottom: Enable Hoard, Non-Steam games, Biggest games, Not played, Mods,
-      Clean-up, Piles, What counts as a game, Features, Updates (with Check for updates on), then
+      Clean-up, Piles, What counts as a game, Features, then
       the Ko-fi row and the version.
-- [ ] D-pad down with every list folded, Check for updates on and no update available: Enable Hoard,
+- [ ] D-pad down with every list folded: Enable Hoard,
       Rescan now, Biggest games, Not played, Mods, Find leftovers, the four pile switches (and the
-      size slider when Over is on), Device name, What counts as a game, Features, Check now,
+      size slider when Over is on), Device name, What counts as a game, Features,
       **Support on Ko-fi**. D-pad up goes back the same way.
 - [ ] Open Features and switch one on or off: focus stays on that switch, and the panel above it
       doesn't jump.
@@ -186,11 +175,14 @@ Steam syncs collections to the account, so note your own collections before thes
       Features with its switches greyed out, then Ko-fi and the version.
 - [ ] Right after **Rescan now** finishes, **Last scan** says "just now", on one line. Close Quick
       Access, wait two minutes, open it again: "2 minutes ago", with no other action.
-- [ ] **Last checked** under Updates says "just now" after **Check now**, and moves on the same way
-      when Quick Access is opened again later.
 - [ ] After a night without a scan (Deck asleep), **Last scan** shows hours or "1 day ago", not a date.
 - [ ] **Last played** in Not played still shows a date.
 - [ ] The console has no "Could not get window of QuickAccess menu!" error after opening Hoard.
+
+## No network access
+
+- [ ] With Wi-Fi off, everything in Hoard works as with it on.
+- [ ] Features has no **Check for updates** switch, and the page has no Updates area.
 
 ## Hoard page
 
@@ -199,7 +191,7 @@ Open it from Quick Access → Hoard → **Open Hoard**.
 - [ ] **Open Hoard** closes Quick Access and opens a full-screen page titled Hoard, on Overview.
       B goes back to where you were. Opening it again works the same way.
 - [ ] The sidebar lists Overview, Biggest games, Not played, Mods, Clean-up, Piles, a separator,
-      What counts as a game, Features and Updates (Updates only with Check for updates on). Each
+      What counts as a game and Features. Each
       one is one D-pad move from the next; right enters an area, left goes back to the sidebar.
 - [ ] Turning off Biggest games, Not played, Mods or Clean-up under Features takes its area out of
       the sidebar; turning it on brings it back.
@@ -211,8 +203,7 @@ Open it from Quick Access → Hoard → **Open Hoard**.
       first. Typing a device name and leaving the field renames the piles once.
 - [ ] Turn **Enable Hoard** off on the page: the sidebar goes, and only Enable Hoard with its notice
       and the greyed feature switches remain. Turn it on: the sidebar comes back.
-- [ ] Quick Access with Hoard on, D-pad down: Enable Hoard, Rescan now, Open Hoard, **Update
-      available** (only when there is one; A opens the page's Updates), **Support on Ko-fi**.
+- [ ] Quick Access with Hoard on, D-pad down: Enable Hoard, Rescan now, Open Hoard, **Support on Ko-fi**.
       Sized, Total, Last scan and the version are never focused.
 - [ ] Quick Access with Hoard off: Enable Hoard, Open Hoard, Support on Ko-fi.
 - [ ] Disable Hoard in Decky's settings with the page open: the page goes away or shows nothing,

@@ -10,8 +10,6 @@ export interface Settings {
   sort_override: boolean;
   size_label: boolean;
   scan_shortcuts: boolean;
-  // Hoard's only network access, off until the user turns it on.
-  check_updates: boolean;
   biggest_games: boolean;
   not_played: boolean;
   mods_overview: boolean;
@@ -35,7 +33,6 @@ export const DEFAULT_SETTINGS: Settings = {
   sort_override: true,
   size_label: true,
   scan_shortcuts: true,
-  check_updates: false,
   biggest_games: true,
   not_played: true,
   mods_overview: true,

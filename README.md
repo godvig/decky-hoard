@@ -24,9 +24,9 @@ not through the Decky store. You need Decky Loader 3 with developer mode on.
 3. Accept Decky's warning about third-party plugins and confirm the install.
 4. Hoard shows up in the Decky tab of Quick Access and starts its first scan.
 
-**Updates are manual.** The Decky store doesn't know about Hoard, so it won't offer updates.
-Turn on **Check for updates** in Hoard's Features to hear about new releases, or watch the
-repository's releases on GitHub, and install again the same way. The link above always points to the latest release. Keep the file name `Hoard.zip`:
+**Updates are manual** when you install from the zip: watch the repository's releases on GitHub
+and install again the same way. [DeckyHub](https://deckyhub.com) lists Hoard and offers its
+updates if you use it. The link above always points to the latest release. Keep the file name `Hoard.zip`:
 Decky looks for the installed Hoard to replace by the zip's file name.
 
 ## Features
@@ -75,7 +75,7 @@ Decky looks for the installed Hoard to replace by the zip's file name.
 - **Quick Access panel.** How many non-Steam games are sized, the shortcuts' total, the last scan time, and
   **Rescan now**. Under **Features**, each feature has its own switch: the size on the game
   page, **Include mods in sorting**, **Non-Steam scanning**, **Biggest games**, **Not played**,
-  **Mods** and **Check for updates**. Piles have their own section. With non-Steam scanning off,
+  **Mods** and **Clean-up**. Piles have their own section. With non-Steam scanning off,
   shortcuts are neither measured nor shown; their last sizes are kept and refreshed when it's
   turned back on.
 - **Enable Hoard.** The switch at the top of the panel. Off, Hoard changes nothing in Steam:
@@ -88,12 +88,8 @@ Decky looks for the installed Hoard to replace by the zip's file name.
   and Workshop folder haven't changed keeps its last measurement for up to a week, so its folder
   isn't walked again. Games with mods and non-Steam shortcuts are measured every time, and
   **Rescan now** measures everything.
-- **Update check, off by default.** Turn on **Check for updates** under Features, and Hoard asks
-  GitHub once a day, and when you press **Check now**, whether a newer release exists. If so, the
-  panel shows `Update available: vX.Y.Z`, how to install it, and a button that opens the release
-  page. Hoard never downloads or installs anything itself.
-- **No other network access.** The backend uses only Python's standard library and reads local
-  files. See [Network access](#network-access) for the one request Hoard can make.
+- **No network access.** Hoard makes no network requests. The backend uses only Python's standard
+  library and reads local files. See [Network access](#network-access).
 
 Known limits: loose files in a Steam game folder can include files the game made itself, such
 as logs or shader caches, and they count as mods; the mods overview lists them apart. A Steam game installed after the last scan
@@ -199,7 +195,6 @@ launches.
 
 | Part | Files | Job |
 |---|---|---|
-| Update check | `updates.py` | Asks GitHub for the latest release's version and compares it with the installed one. Pure functions except the one request. |
 | Clean-up | `cleanup.py` | Finds leftover shader caches and Proton prefixes, and removes them by the rules under Clean-up. The only code that deletes anything. |
 | Classifier | `classify.py` | Decides what each entry is, and builds the counts, the biggest games, the not-played list and the game-or-not list from that. Pure functions. |
 | Scanner | `scanner.py` | Reads `shortcuts.vdf`, Steam's library folders and app manifests, Mod Organizer, OpenMW and Heroic config, and measures folders. Pure functions, no Decky imports. |
@@ -219,21 +214,10 @@ in Gaming Mode.
 
 ## Network access
 
-With **Check for updates** off, which is the default, Hoard makes no network requests at all.
-With it on, the backend (`updates.py`) makes this one request, at most once a day and when
-you press **Check now**, and not while **Enable Hoard** is off:
-
-```
-GET https://api.github.com/repos/godvig/decky-hoard/releases/latest
-Accept: application/vnd.github+json
-User-Agent: Hoard
-```
-
-It sends no cookies, tokens, Steam IDs, Hoard version or anything about your library. From the
-reply it reads only `tag_name`. The link behind **Open release page** is built from that version,
-not taken from the reply. When offline, the check fails quietly and tries again a day later.
-The time of the last attempt and the version found are kept in `updates.json` next to Hoard's
-settings.
+None. Hoard downloads nothing, sends nothing and loads no remote code. Up to 0.5.0 it had an
+optional check for new releases; that is gone, since the place you install Hoard from already
+tells you about updates. The only link Hoard opens is the Ko-fi page, in Steam's browser, when
+you press **Support on Ko-fi**.
 
 ## Compatibility
 

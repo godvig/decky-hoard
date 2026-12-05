@@ -5,6 +5,13 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed
+
+- **Check for updates** and the Updates section. Hoard now makes no network requests at all.
+  DeckyHub and the Decky store tell you about new versions themselves, and from the zip you
+  watch the releases on GitHub. A saved `updates.json` in Hoard's settings folder is no longer
+  read and can be deleted.
+
 ### Changed
 
 - The game page shows `(no mods)` and `(mods —)` no more: a game without mods found shows its

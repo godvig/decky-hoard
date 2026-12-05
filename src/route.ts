@@ -15,7 +15,6 @@ export const AREAS = [
   "piles",
   "what-counts",
   "features",
-  "updates",
 ] as const;
 export type Area = (typeof AREAS)[number];
 

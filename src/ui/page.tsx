@@ -14,7 +14,6 @@ import { useSettings, useSizes } from "./hooks";
 import { ModsSection } from "./mods";
 import { NotPlayedGames } from "./notPlayed";
 import { Piles } from "./piles";
-import { Updates } from "./updates";
 import { WhatCountsAsAGame } from "./whatCounts";
 
 interface PageArea {
@@ -66,7 +65,6 @@ export function HoardPage() {
     },
     { area: "what-counts", title: strings.gameOrNot, content: <WhatCountsAsAGame entries={shown.entries ?? []} />, settings: true },
     { area: "features", title: strings.features, content: <Features />, settings: true },
-    settings.check_updates && { area: "updates", title: strings.updatesTitle, content: <Updates />, settings: true },
   ].filter(Boolean) as PageArea[];
 
   // Found in Steam's code at runtime. Without it, one long column still holds everything.

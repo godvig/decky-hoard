@@ -11,7 +11,6 @@ export function Features() {
       <FeatureToggle setting="not_played" label={strings.notPlayed} description={strings.notPlayedDescription} />
       <FeatureToggle setting="mods_overview" label={strings.modsOverview} description={strings.modsOverviewDescription} />
       <FeatureToggle setting="cleanup" label={strings.cleanupFeature} description={strings.cleanupFeatureDescription} />
-      <FeatureToggle setting="check_updates" label={strings.checkUpdates} description={strings.checkUpdatesDescription} />
     </>
   );
 }

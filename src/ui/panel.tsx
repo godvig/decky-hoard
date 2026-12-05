@@ -8,7 +8,6 @@ import { getVersion } from "../backend";
 import { KOFI_URL, strings } from "../strings";
 import { EnableToggle, ScanStatus } from "./common";
 import { useSettings, useSizes } from "./hooks";
-import { UpdateNotice } from "./updates";
 
 export function Panel() {
   const state = useSizes();
@@ -47,7 +46,6 @@ export function Panel() {
             {strings.openHoard}
           </ButtonItem>
         </PanelSectionRow>
-        {settings.enabled && settings.check_updates && <UpdateNotice />}
       </PanelSection>
       {/* Keep this section last: the Ko-fi button is meant to be the panel's last stop. */}
       <PanelSection>
