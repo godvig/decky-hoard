@@ -10,6 +10,8 @@ all, and a Steam game with Workshop items, a Mod Organizer setup or loose mod fi
 its base install. Hoard measures those folders and puts the result where you already look: the
 game page, and Steam's own sort by size on disk.
 
+Built by [Adam Englund](https://adamenglund.eu/) with AI assistance. The architecture and decisions are the author's.
+
 ## Install
 
 Hoard is distributed as a zip on [GitHub Releases](https://github.com/godvig/decky-hoard/releases),
@@ -265,7 +267,7 @@ Hoard is about storage: how big each game really is, what takes the space, and w
   shrinks to a summary.
 - Scan progress, and a list of the games Hoard couldn't size, with the reason.
 - A listing on [DeckyHub](https://deckyhub.com). Hoard is not headed for the Decky store, which
-  asks authors to state that generative AI didn't write most of the code (see below).
+  asks authors to state that generative AI didn't write most of the code (see above).
 - A recorded demo in place of the logo above.
 
 ## Support
@@ -278,10 +280,6 @@ tail -50 ~/homebrew/logs/Hoard/"$(ls -t ~/homebrew/logs/Hoard | head -1)"
 ```
 
 If Hoard saved you from a full drive, you can [buy me a coffee](https://ko-fi.com/godvig?ref=hoard).
-
-## About
-
-Hoard was built with AI assistance. The architecture and decisions are the author's.
 
 ## License
 
