@@ -10,6 +10,8 @@ all, and a Steam game with Workshop items, a Mod Organizer setup or loose mod fi
 its base install. Hoard measures those folders and puts the result where you already look: the
 game page, and Steam's own sort by size on disk.
 
+Built by [Adam Englund](https://adamenglund.eu/).
+
 ## Install
 
 Hoard is distributed as a zip on [GitHub Releases](https://github.com/godvig/decky-hoard/releases),
