@@ -82,6 +82,7 @@ export const strings = {
   findLeftovers: "Find leftovers",
   finding: "Looking...",
   libraryMissing: (paths: string) => `A Steam library isn't there: ${paths}. Clean-up waits until it is back.`,
+  filesUnreadable: (paths: string) => `Couldn't read all of ${paths}. Clean-up removes nothing until it can.`,
   shaderCaches: (count: number, size: string) => `Shader caches: ${count}, ${size}`,
   shaderCachesDescription: "Steam builds them again if the game comes back.",
   noShaderCaches: "No leftover shader caches",
@@ -89,7 +90,7 @@ export const strings = {
   prefixesDescription: "May hold saves and settings. Select one to remove it.",
   removePrefixTitle: "Remove this Proton prefix?",
   removePrefixDescription: (name: string, size: string) =>
-    `${name}, ${size}. Saves and settings kept in it are deleted for good. Saves in Steam Cloud stay in the cloud.`,
+    `${name}, ${size}. Saves, settings and anything installed in it are deleted for good. Saves in Steam Cloud stay in the cloud.`,
   appName: (appid: string) => `App ${appid}`,
   removeShaderCaches: (count: number, size: string) => `Remove ${count} shader ${count === 1 ? "cache" : "caches"} (${size})`,
   removeTitle: "Remove these shader caches?",

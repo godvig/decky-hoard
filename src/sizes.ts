@@ -84,7 +84,7 @@ export interface Pile {
   collection?: PileCollection | null;
 }
 
-// A folder clean-up found. Only shader caches can be removed; prefixes are only listed.
+// A folder clean-up found. Shader caches can be removed together, prefixes one at a time.
 export interface Leftover {
   appid: string;
   path: string;
@@ -93,9 +93,11 @@ export interface Leftover {
 }
 
 export interface Leftovers {
-  // False while a Steam library is missing: then nothing is listed or removed.
+  // False while a Steam library is missing, or a file that says what is in use can't be
+  // read whole: then nothing is listed or removed.
   ok: boolean;
   missing: string[];
+  unreadable: string[];
   shader: Leftover[];
   prefixes: Leftover[];
   shader_bytes: number;

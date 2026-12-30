@@ -137,9 +137,12 @@ This is the only part of Hoard that removes anything, and it follows these rules
 - **Exact paths.** **Remove** shows every folder it will remove and the total, and waits for you
   to confirm.
 - **Only leftovers.** A folder in a library's `steamapps/shadercache` or `steamapps/compatdata`
-  qualifies only when its appid is installed in no library and used by no non-Steam shortcut on
-  any Steam account on the device. Game folders are never touched; removing a game is Steam's
-  own Uninstall.
+  qualifies only when its appid is installed in no library and belongs to no non-Steam shortcut
+  on any Steam account on the device.
+- **Kept while something runs from it.** A folder that a shortcut or a Heroic install points
+  into is not listed, such as a prefix where `setup.exe` installed a game that another shortcut
+  now starts, or one named in `STEAM_COMPAT_DATA_PATH`. A program in a prefix that nothing
+  points at is deleted with the prefix.
 - **Shader caches go together.** Steam rebuilds a shader cache if the game comes back.
 - **Proton prefixes go one at a time.** A prefix can hold saves and settings that Steam Cloud
   doesn't keep, and removing it deletes them for good. So there is no button for all of them:
@@ -150,6 +153,8 @@ This is the only part of Hoard that removes anything, and it follows these rules
 - **Nothing while a library is missing.** If a library in `libraryfolders.vdf` isn't there, such
   as an SD card that isn't inserted, Clean-up lists nothing, since its games would look
   uninstalled.
+- **Nothing when in doubt.** If `libraryfolders.vdf` or any account's `shortcuts.vdf` can't be
+  read in full, Clean-up lists nothing and names the file.
 - **Checked again at removal.** Right before removing, Hoard looks again and keeps any folder
   that no longer qualifies, for example for a game installed since the list was made. It never
   follows a symlink.

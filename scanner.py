@@ -42,8 +42,12 @@ def _never() -> bool:
     return False
 
 
-def parse_shortcuts(data: bytes) -> list[dict]:
-    """Parse Steam's binary shortcuts.vdf into a list of shortcut dicts."""
+def parse_shortcuts(data: bytes, strict: bool = False) -> list[dict]:
+    """Parse Steam's binary shortcuts.vdf into a list of shortcut dicts.
+
+    A cut-off file yields what was read. With strict, anything but a whole file raises
+    ValueError or struct.error instead: clean-up may not work from part of the list.
+    """
     pos = 0
 
     def read_string() -> str:
@@ -71,9 +75,19 @@ def parse_shortcuts(data: bytes) -> list[dict]:
                 pos += 4
             else:
                 raise ValueError(f"unknown vdf type {kind} at {pos}")
+        if strict:
+            raise ValueError("vdf ends inside an object")
         return out
 
-    return list(read_object().get("shortcuts", {}).values())
+    root = read_object()
+    if not strict:
+        return list(root.get("shortcuts", {}).values())
+    blocks = [value for key, value in root.items() if key.lower() == "shortcuts"]
+    # Extra end bytes are harmless; anything else after the end means it was read wrong.
+    if (data[pos:].strip(b"\x08") or len(blocks) != 1 or not isinstance(blocks[0], dict)
+            or not all(isinstance(entry, dict) for entry in blocks[0].values())):
+        raise ValueError("not a shortcuts file")
+    return list(blocks[0].values())
 
 
 def load_shortcuts(home: str) -> dict[int, dict]:
@@ -120,7 +134,7 @@ def load_heroic_installs(home: str) -> dict[str, str]:
         data = _read_json(os.path.join(root, "heroic/gog_store/installed.json"))
         if isinstance(data, dict):
             for info in data.get("installed") or []:
-                if info.get("appName") and info.get("install_path"):
+                if isinstance(info, dict) and info.get("appName") and info.get("install_path"):
                     installs[info["appName"]] = info["install_path"]
         data = _read_json(os.path.join(root, "heroic/nile_config/nile/installed.json"))
         if isinstance(data, list):
@@ -130,7 +144,7 @@ def load_heroic_installs(home: str) -> dict[str, str]:
         data = _read_json(os.path.join(root, "heroic/sideload_apps/library.json"))
         if isinstance(data, dict):
             for info in data.get("games") or []:
-                if info.get("app_name") and info.get("folder_name"):
+                if isinstance(info, dict) and info.get("app_name") and info.get("folder_name"):
                     installs[info["app_name"]] = info["folder_name"]
     return installs
 

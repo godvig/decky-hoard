@@ -589,7 +589,13 @@ function CleanUp() {
       )}
       {found && !found.ok && (
         <PanelSectionRow>
-          <Field description={strings.libraryMissing(found.missing.join(", "))} />
+          <Field
+            description={
+              found.unreadable.length
+                ? strings.filesUnreadable(found.unreadable.join(", "))
+                : strings.libraryMissing(found.missing.join(", "))
+            }
+          />
         </PanelSectionRow>
       )}
       {found?.ok && (

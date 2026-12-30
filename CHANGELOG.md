@@ -3,6 +3,22 @@
 All notable changes to Hoard. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- **Clean-up could list a live shortcut's Proton prefix, saves included, as a leftover** when
+  that account's `shortcuts.vdf` was empty, cut off or not understood. It now lists nothing
+  until every such file can be read in full.
+- **Clean-up's guard for a missing SD card was off** when `libraryfolders.vdf` was missing or
+  cut off. Now that stops Clean-up too.
+- **Clean-up could remove an installed game** that lived in the prefix of an earlier shortcut,
+  such as its installer. A folder that a shortcut or a Heroic install points into is now kept.
+
+### Changed
+
+- The dialog for removing a Proton prefix says that anything installed in it is deleted too.
+
 ## [0.5.0] - 2026-12-02
 
 ### Added

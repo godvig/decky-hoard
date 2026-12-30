@@ -304,7 +304,7 @@ def test_pile_collections_are_remembered_and_forgotten_by_id(plugin):
 def test_clean_up_does_nothing_while_hoard_or_clean_up_is_off(plugin, tmp_path):
     steam = tmp_path / ".local/share/Steam/steamapps"
     (steam / "shadercache/77").mkdir(parents=True)
-    (steam / "libraryfolders.vdf").write_text('"libraryfolders"\n{\n}\n')
+    (steam / "libraryfolders.vdf").write_text(f'"libraryfolders"\n{{\n"0"\n{{\n"path" "{steam.parent}"\n}}\n}}\n')
     path = str(steam / "shadercache/77")
     found = asyncio.run(plugin.find_leftovers())
     assert [entry["path"] for entry in found["shader"]] == [path]
