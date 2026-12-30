@@ -40,6 +40,9 @@
     "tslib": "^2.7.0"
   },
   "pnpm": {
+    "overrides": {
+      "@rollup/plugin-commonjs>glob": "^14.0.9"
+    },
     "peerDependencyRules": {
       "ignoreMissing": [
         "react",
